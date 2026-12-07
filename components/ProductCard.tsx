@@ -23,6 +23,10 @@ export default function ProductCard({ product, priority = false }: { product: Pr
   const policy = getMerchantPolicy(product.affiliateSource);
   const savings = product.originalPrice - product.price;
   const hasDiscount = product.discount > 0 && savings > 0;
+  /* Out of stock (verified 7 Dec 2026 on the merchant page): no active buy
+     button, no "You save" and no COD line — a shopper must not click through
+     to a product flagged out of stock. In-stock cards are unchanged. */
+  const isOut = product.stockStatus === 'out';
   /* Fashion model shots get a taller 4:5 frame so the full model shows;
      pack shots stay square with generous padding. object-contain everywhere —
      never crop a product or a model's head/feet. */
@@ -72,7 +76,9 @@ export default function ProductCard({ product, priority = false }: { product: Pr
           )}
         </div>
         <p className="text-[11px] text-ink-soft">
-          {hasDiscount ? (
+          {isOut ? (
+            <>Out of stock · checked {product.stockChecked}</>
+          ) : hasDiscount ? (
             <>
               <span className="font-semibold text-jewel">You save ₹{savings.toLocaleString('en-IN')}</span>
               {' '}· {PRICE_CHECKED_LABEL}
@@ -81,20 +87,34 @@ export default function ProductCard({ product, priority = false }: { product: Pr
             PRICE_CHECKED_LABEL
           )}
         </p>
-        <p className="text-[11px] text-ink-soft">
-          {policy.returns} · COD available — on {policy.label}
-        </p>
+        {!isOut && (
+          <p className="text-[11px] text-ink-soft">
+            {policy.returns} · COD available — on {policy.label}
+          </p>
+        )}
         <div className="flex-1" />
-        <a
-          href={product.affiliateUrl}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          className="btn-press flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl text-ivory text-sm font-semibold hover:opacity-90 transition-opacity duration-200"
-          style={{ backgroundColor: src.color }}
-          aria-label={`Buy ${product.name} on ${src.label}`}
-        >
-          View on {src.label} <ArrowUpRight size={14} />
-        </a>
+        {isOut ? (
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            className="btn-press flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl text-ivory text-sm font-semibold opacity-60 cursor-not-allowed"
+            style={{ backgroundColor: src.color }}
+          >
+            Out of stock
+          </button>
+        ) : (
+          <a
+            href={product.affiliateUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="btn-press flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl text-ivory text-sm font-semibold hover:opacity-90 transition-opacity duration-200"
+            style={{ backgroundColor: src.color }}
+            aria-label={`Buy ${product.name} on ${src.label}`}
+          >
+            View on {src.label} <ArrowUpRight size={14} />
+          </a>
+        )}
       </div>
     </article>
   );

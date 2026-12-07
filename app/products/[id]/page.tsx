@@ -301,8 +301,10 @@ export default function ProductDetailPage({ params }: Props) {
                 {[
                   { Icon: RotateCcw, label: policy.returns },
                   { Icon: Shield, label: policy.genuine },
-                  ...(policy.cod ? [{ Icon: Banknote, label: 'COD available' }] : []),
-                  { Icon: Truck, label: policy.freeDelivery },
+                  /* COD and free-shipping only apply to a purchase that can
+                     happen — hidden when the product is out of stock. */
+                  ...(product.stockStatus !== 'out' && policy.cod ? [{ Icon: Banknote, label: 'COD available' }] : []),
+                  ...(product.stockStatus !== 'out' ? [{ Icon: Truck, label: policy.freeDelivery }] : []),
                   ...(policy.gift ? [{ Icon: Gift, label: policy.gift }] : []),
                 ].map(({ Icon, label }) => (
                   <div key={label} className="flex items-center gap-2.5 text-sm text-ink-soft">
@@ -353,7 +355,7 @@ export default function ProductDetailPage({ params }: Props) {
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-stone-dark px-4 py-3 flex items-center gap-3 shadow-[0_-4px_16px_rgba(28,20,16,0.08)]">
         <div className="flex-1 min-w-0">
           <p className="font-mono-price font-semibold text-ink text-lg leading-none">₹{product.price.toLocaleString('en-IN')}</p>
-          {savings > 0 && (
+          {savings > 0 && product.stockStatus !== 'out' && (
             <p className="text-xs text-jewel font-medium mt-0.5">Save ₹{savings.toLocaleString('en-IN')}</p>
           )}
         </div>

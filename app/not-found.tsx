@@ -3,9 +3,11 @@ import ProductCard from '@/components/ProductCard';
 import { getFeaturedProducts } from '@/lib/data';
 
 /* Unknown routes and unknown/empty categories land here — a bare message
-   wastes the visit, so the page also shows the top deals to browse. */
+   wastes the visit, so the page also shows the top deals to browse.
+   Out-of-stock products are excluded — same rule as "Today's best deals":
+   a suggestion you cannot buy is not a suggestion. */
 export default function NotFound() {
-  const suggestions = getFeaturedProducts().slice(0, 5);
+  const suggestions = getFeaturedProducts().filter((p) => p.stockStatus !== 'out').slice(0, 5);
   return (
     <>
       <div className="max-w-2xl mx-auto px-4 py-24 text-center">
