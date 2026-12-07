@@ -6,6 +6,10 @@
 //    Each is marked with a TEMP comment below.
 //  - 15 Amazon products with no verified image are NOT in this file yet — see
 //    earnkarolinks/pending-products-2026-12-07.md. Dropped entirely: p029, p036, p043.
+//  - STOCK (7 Dec 2026 check, earnkarolinks/stock-check-2026-12-07.md):
+//    'in'/'out' = verified on the merchant page that evening; 'unknown' =
+//    Amazon (cloud-blocked: captcha/stale cache) or a variant mismatch (p020).
+//    NEVER display a guessed stock status — 'unknown' shows no badge at all.
 //  - Prices / ratings / reviews are 7 Dec 2026 snapshots from the demand check
 //    (earnkarolinks/demand-check-2026-12-07.md), the Meesho-alternatives report and
 //    the mirror-image report. Never invent a price, rating or review count.
@@ -16,7 +20,7 @@ export interface Product {
   id: string; name: string; brand: string; price: number; originalPrice: number;
   discount: number; rating: number; reviews: number; image: string;
   category: string; tags: string[]; description: string; features: string[];
-  affiliateUrl: string; affiliateSource: string; badge?: string; inStock: boolean;
+  affiliateUrl: string; affiliateSource: string; badge?: string; stockStatus: 'in' | 'out' | 'unknown'; stockChecked: string;
 }
 export interface Category {
   id: string; name: string; slug: string; emoji: string;
@@ -43,7 +47,7 @@ export const products: Product[] = [
     description:'Pampers All Round Protection diapers, Medium size, pack of 76 — with over 2,22,000 ratings on Amazon, the most-bought repeat-purchase diaper for babies. Up to 12 hours of dryness with an anti-rash aloe lotion layer.',
     features:['Up to 12 hours dryness','Anti-rash aloe lotion layer','Breathable soft material','Wetness indicator','Pack of 76, size Medium'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07DP24NSR', affiliateSource:'amazon', badge:'bestseller', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B07DP24NSR', affiliateSource:'amazon', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p002', name:"Mamaearth Ubtan Face Wash with Turmeric & Saffron 100ml", brand:'Mamaearth',
@@ -53,7 +57,7 @@ export const products: Product[] = [
     description:"Mamaearth Ubtan Face Wash with turmeric & saffron — Amazon's Choice with 3,000+ bought in the past month and over 55,000 ratings. A natural ubtan face wash for a bright, glowing complexion.",
     features:['Turmeric & Saffron formula','No parabens, SLS-free','Brightens and evens skin tone','Suitable for all skin types','Dermatologically tested'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07FPV716J', affiliateSource:'amazon', badge:'bestseller', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B07FPV716J', affiliateSource:'amazon', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p042', name:"American Tourister Casual Backpack 32L", brand:'American Tourister',
@@ -63,7 +67,7 @@ export const products: Product[] = [
     description:"American Tourister 32L casual backpack — Amazon's Best Seller in Casual Daypacks with 34,200+ ratings and 700+ bought in the past month. Padded laptop sleeve, rain cover and water-repellent fabric for college, office and travel.",
     features:['32L spacious capacity','Padded 15.6-inch laptop sleeve','Water-repellent fabric','Rain cover included','Ergonomic shoulder straps'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07CJCGM1M', affiliateSource:'amazon', badge:'bestseller', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B07CJCGM1M', affiliateSource:'amazon', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p020', name:"Minimalist Vitamin C Serum 30ml for Glowing Skin", brand:'Minimalist',
@@ -72,7 +76,7 @@ export const products: Product[] = [
     category:'beauty', tags:['serum','vitamin c','glow','skincare','minimalist'],
     description:"Minimalist 10% Vitamin C Serum, 30ml — Nykaa's #5–#6 bestseller in serums with 1,08,763 ratings and a NYKAA Best in Beauty 2025 winner. Brightens dull skin with ethyl ascorbic acid, fragrance-free.",
     features:['10% Ethyl Ascorbic Acid','Brightens dull skin','Fragrance-free formula','Suitable for all skin types','Dermatologically tested'],
-    affiliateUrl:'https://bitli.in/U36uP0Y', affiliateSource:'nykaa', badge:'bestseller', inStock:true,
+    affiliateUrl:'https://bitli.in/U36uP0Y', affiliateSource:'nykaa', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p006', name:"Nykaa Black Magic Kajal — Magic Smudgeproof Kajal, Intense Black 0.35g", brand:'Nykaa Cosmetics',
@@ -81,7 +85,7 @@ export const products: Product[] = [
     category:'beauty', tags:['kajal','eye makeup','nykaa','kohl','black magic'],
     description:"Nykaa Black Magic Kajal — Nykaa's #6 bestseller in kajal with 1,01,621 ratings. Intense black, smudgeproof magic kajal that glides on smoothly and lasts all day.",
     features:['Intense black pigmentation','Smudgeproof formula','Smooth effortless glide','Retractable twist design','0.35g'],
-    affiliateUrl:'https://bitli.in/O8hokUQ', affiliateSource:'nykaa', badge:'trending', inStock:true,
+    affiliateUrl:'https://bitli.in/O8hokUQ', affiliateSource:'nykaa', badge:'trending', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
   {
     id:'p046', name:"Himalaya Baby Lotion 400ml Gentle Care", brand:'Himalaya',
@@ -91,7 +95,7 @@ export const products: Product[] = [
     description:"Himalaya Baby Lotion 400ml — Amazon's #1 in Baby Lotions with 74,417 ratings. Almond oil and olive oil keep baby skin soft and nourished; a winter peak-season baby-care pick.",
     features:['Almond oil & olive oil','Paediatrician tested','Mild, tear-free formula','Keeps baby skin soft 24h','No parabens or mineral oil'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0G1MWWPTF', affiliateSource:'amazon', badge:'trending', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B0G1MWWPTF', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p048', name:"Philips Avent Natural Feeding Bottle 260ml (Single)", brand:'Philips Avent',
@@ -101,7 +105,7 @@ export const products: Product[] = [
     description:"Philips Avent Natural Feeding Bottle 260ml, single — Amazon's #1 Best Seller in Feeding Bottles with 35,407 ratings. Anti-colic valve and a soft natural-feel teat, 100% BPA-free.",
     features:['Anti-colic valve design','Soft natural-feel teat','100% BPA-free','Easy to hold & clean','260ml capacity'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07Z7MQ2MD', affiliateSource:'amazon', badge:'trending', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B07Z7MQ2MD', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p044', name:"Asian Firefly-10 Women's Running Shoes Sneakers", brand:'Asian',
@@ -111,7 +115,7 @@ export const products: Product[] = [
     description:"Asian Firefly-10 running shoes for women — Amazon's #1 Best Seller in Women's Sneakers with 100+ bought in the past month. Lightweight mesh with a memory-foam insole for walks and workouts.",
     features:['Breathable mesh upper','Memory-foam cushioned insole','Lightweight flexible sole','Anti-slip outsole grip','Available in UK sizes 3-8'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0B5QWJ3KS', affiliateSource:'amazon', badge:'trending', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B0B5QWJ3KS', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p012', name:"Story@Home Floral Bed Sheet Set King Size — 3-Piece", brand:'Story@Home',
@@ -121,7 +125,7 @@ export const products: Product[] = [
     description:"Story@Home floral bed sheet set, King size, 3-piece — Amazon's Best Seller in Sheet & Pillowcase Sets with 1,000+ bought in the past month. Soft cotton, colourfast floral print, with 2 pillow covers.",
     features:['100% pure cotton fabric','King size 3-piece set','1 flat sheet + 2 pillow covers','Colourfast floral print','Easy machine washable'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0DJQS2JQ3', affiliateSource:'amazon', badge:'trending', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B0DJQS2JQ3', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p001', name:"Lakme Absolute Skin Natural Mousse SPF 8 Foundation", brand:'Lakme',
@@ -131,7 +135,7 @@ export const products: Product[] = [
     description:"Lakmé Absolute Skin Natural Mousse Foundation, SPF 8 — Amazon's #3 in Foundation with 800+ bought in the past month and ~19,000 ratings. Lightweight mousse with a natural, skin-like finish for Indian skin tones.",
     features:['SPF 8 sun protection','Lightweight mousse formula','Natural skin-like finish','Full coverage finish'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B00791F1I4', affiliateSource:'amazon', badge:'trending', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B00791F1I4', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p003', name:"WOW Apple Cider Vinegar Shampoo Sulfate Free 300ml", brand:'WOW Skin Science',
@@ -141,7 +145,7 @@ export const products: Product[] = [
     description:"WOW Apple Cider Vinegar Shampoo, 300ml — over 1,22,000 ratings on Amazon and a regular in India's top-10 shampoo round-ups. Sulfate-free ACV formula that cleanses the scalp deeply.",
     features:['Apple Cider Vinegar formula','Sulfate & paraben free','Reduces hair fall','pH balanced formula','Safe for color-treated hair'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B01M9EB7ZK', affiliateSource:'amazon', badge:'deal', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B01M9EB7ZK', affiliateSource:'amazon', badge:'deal', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p004', name:"SUGAR Cosmetics Contour De Force Face Palette — 3-Pan (Bronzer, Highlighter & Blush)", brand:'SUGAR Cosmetics',
@@ -150,7 +154,7 @@ export const products: Product[] = [
     category:'beauty', tags:['blush','contour','SUGAR','palette','makeup'],
     description:"SUGAR Contour De Force Face Palette — a 3-pan palette (bronzer + highlighter + blush), Nykaa's #15 bestseller in Makeup Kits with 40,250 ratings. Highly pigmented, easily blendable, matte and shimmer finishes.",
     features:['3 pans: bronzer, highlighter & blush','Highly pigmented formula','Matte and shimmer finish','Travel-friendly compact','100% vegan formula'],
-    affiliateUrl:'https://bitli.in/bDlHLY6', affiliateSource:'nykaa', inStock:true,
+    affiliateUrl:'https://bitli.in/bDlHLY6', affiliateSource:'nykaa', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
   {
     id:'p005', name:"Biotique Papaya Deep Cleanse Face Wash 150ml", brand:'Biotique',
@@ -160,7 +164,7 @@ export const products: Product[] = [
     description:'Biotique Papaya Deep Cleanse Face Wash, 150ml — over 33,000 ratings on Amazon. Pure papaya enzymes for tan removal and natural skin brightening, gentle enough for daily use.',
     features:['Pure papaya enzyme extract','Removes sun tan naturally','Ideal for oily & combination skin','No harmful chemicals','Gentle daily use'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B00CQ3WXFO', affiliateSource:'amazon', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B00CQ3WXFO', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p007', name:"Libas White Chevron Embroidered Cotton Straight Suit Set with Dupatta", brand:'Libas',
@@ -169,7 +173,7 @@ export const products: Product[] = [
     category:'fashion', tags:['kurta','ethnic wear','embroidery','festive','women'],
     description:'Libas White Chevron Embroidered Cotton Straight Suit Set with Dupatta — a crowd favourite on Myntra and the #1 budget pick in kurta-set guides. Soft cotton, chevron embroidery, festive-ready.',
     features:['White chevron embroidered design','Soft cotton fabric','Straight suit set with dupatta','Festive-ready ethnic wear','Easy machine washable'],
-    affiliateUrl:'https://myntr.it/jlWR94d', affiliateSource:'myntra', badge:'deal', inStock:true,
+    affiliateUrl:'https://myntr.it/jlWR94d', affiliateSource:'myntra', badge:'deal', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p008', name:"BIBA Women Black & Cream Ethnic Motifs Printed Velvet Anarkali Kurta", brand:'BIBA',
@@ -178,7 +182,7 @@ export const products: Product[] = [
     category:'fashion', tags:['anarkali','ethnic','biba','festive','velvet'],
     description:"BIBA Black & Cream Ethnic Motifs Printed Velvet Anarkali Kurta — velvet is the winter-wedding fabric of the season, and BIBA is the go-to brand for ₹1,000–₹2,000 Anarkalis. Flowy festive silhouette with a matching dupatta.",
     features:['Black & cream ethnic motifs print','Soft velvet fabric','Flowy flared anarkali silhouette','Includes matching dupatta','Winter-wedding ready'],
-    affiliateUrl:'https://myntr.it/nO6XHss', affiliateSource:'myntra', inStock:true,
+    affiliateUrl:'https://myntr.it/nO6XHss', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p014', name:"Himalayan Organics Plant-Based Biotin 10000mcg 120 Tablets", brand:'Himalayan Organics',
@@ -188,7 +192,7 @@ export const products: Product[] = [
     description:"Himalayan Organics Plant-Based Biotin 10000mcg, 120 tablets — Amazon's Choice with 1,759 ratings and 50+ bought in the past week. High-potency biotin for hair growth, glowing skin and stronger nails.",
     features:['High potency 10000mcg Biotin','100% plant-based vegan formula','120 tablets','No fillers or artificial binders','FSSAI certified & approved'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07WVB1P8F', affiliateSource:'amazon', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B07WVB1P8F', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p015', name:"Caprese Alaya Floral Satchel", brand:'Caprese',
@@ -197,7 +201,7 @@ export const products: Product[] = [
     category:'bags', tags:['handbag','satchel','caprese','floral','women'],
     description:'Caprese Alaya Floral Satchel — a floral synthetic-leather, multi-compartment oversized structured satchel in stock on Myntra. Pretty, organised and roomy enough for daily carry.',
     features:['Floral synthetic leather finish','Multi-compartment organised interior','Oversized structured satchel','Detachable shoulder strap','1 year manufacturer warranty'],
-    affiliateUrl:'https://myntr.it/UVgapGL', affiliateSource:'myntra', inStock:true,
+    affiliateUrl:'https://myntr.it/UVgapGL', affiliateSource:'myntra', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
   {
     id:'p016', name:"Bata Women's Embellished Block Heels Festive Sandals", brand:'Bata',
@@ -206,7 +210,7 @@ export const products: Product[] = [
     category:'footwear', tags:['heels','festive','bata','block heels','embellished','sandals'],
     description:"Bata Embellished Block Heels — 4.3★ from 447+ verified buyers on Myntra, in stock for the festive and wedding season. Comfortable block heel with a cushioned insole for long events.",
     features:['Comfortable 3-inch block heel','Beautiful embellished ankle strap','Cushioned padded insole','Durable anti-slip outsole','Available in UK sizes 3-8'],
-    affiliateUrl:'https://myntr.it/N0i0oyu', affiliateSource:'myntra', inStock:true,
+    affiliateUrl:'https://myntr.it/N0i0oyu', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p017', name:"LIBAS Women Kurta Palazzo Set", brand:'LIBAS',
@@ -215,7 +219,7 @@ export const products: Product[] = [
     category:'fashion', tags:['kurta','palazzo','ethnic','libas','cotton','festive','white'],
     description:'LIBAS Women Cotton Blend Kurta Palazzo Set — 23,363 ratings at 4.2★ on Flipkart, the strongest social proof in our ethnic wear picks. Soft cotton blend with a matching dupatta.',
     features:['Soft, breathable fabric','Floral embroidered neckline','Includes kurta, palazzo & dupatta','Bell sleeves for a flattering fit','Comfortable everyday ethnic wear'],
-    affiliateUrl:'https://fktr.in/mpGriWu', affiliateSource:'flipkart', inStock:true,
+    affiliateUrl:'https://fktr.in/mpGriWu', affiliateSource:'flipkart', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p018', name:"G Bluxe Women Kurta Palazzo Dupatta Set", brand:'G Bluxe',
@@ -224,7 +228,7 @@ export const products: Product[] = [
     category:'fashion', tags:['kurta','palazzo','dupatta','ethnic','floral','festive'],
     description:'G Bluxe Women Pure Cotton Kurta Palazzo Dupatta Set — 794 ratings at 4.0★ on Flipkart. Sage-green floral print with a contrasting coral border, a vibrant festive ethnic set.',
     features:['Floral block-print pattern','Matching dupatta included','Contrasting coral border detail','Comfortable relaxed fit','Great for festive & casual wear'],
-    affiliateUrl:'https://fktr.in/SKce1tL', affiliateSource:'flipkart', inStock:true,
+    affiliateUrl:'https://fktr.in/SKce1tL', affiliateSource:'flipkart', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
   {
     id:'p021', name:"Lotus Herbals Safe Sun UV Screen Matte Gel SPF 50 — 50g", brand:'Lotus Herbals',
@@ -234,7 +238,7 @@ export const products: Product[] = [
     description:"Lotus Herbals Safe Sun UV Screen Matte Gel SPF 50, 50g tube — 29,400+ ratings on Amazon and a Flipkart Bestseller with 81,738 ratings. Oil-free matte gel, no white cast, sits perfectly under makeup.",
     features:['SPF 50 PA+++ protection','Matte gel, no white cast','Oil-free & non-greasy','Water resistant formula','Safe for sensitive skin'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B00K851OIE', affiliateSource:'amazon', badge:'deal', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B00K851OIE', affiliateSource:'amazon', badge:'deal', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p022', name:"Faces Canada Splash Nail Enamel — Nude Shade (Single)", brand:'Faces Canada',
@@ -243,7 +247,7 @@ export const products: Product[] = [
     category:'beauty', tags:['nail polish','nude','faces canada','manicure'],
     description:"Faces Canada Splash Nail Enamel, single nude shade — Nykaa's #9 bestseller in nail polish with 36,25,695 ratings. High-shine, chip-resistant, quick-dry colour.",
     features:['Single nude shade','High-shine chip-resistant finish','Quick-dry formula','Smooth even application','Nykaa bestseller in nail polish'],
-    affiliateUrl:'https://bitli.in/gg1pViM', affiliateSource:'nykaa', inStock:true,
+    affiliateUrl:'https://bitli.in/gg1pViM', affiliateSource:'nykaa', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
   {
     id:'p023', name:"AMAR CLOTHING Women Velvet Kurta with Trousers & Dupatta", brand:'AMAR CLOTHING',
@@ -252,7 +256,7 @@ export const products: Product[] = [
     category:'fashion', tags:['kurta','velvet','ethnic','wedding','winter'],
     description:'AMAR CLOTHING Velvet Kurta with Trousers & Dupatta — velvet is the winter-wedding fabric of the season, and buyers pick this set for winter wedding functions. Embroidered thread-work, regular fit.',
     features:['Soft velvet fabric','Embroidered thread-work','Kurta with trousers & dupatta','Regular fit','Winter-wedding ready'],
-    affiliateUrl:'https://myntr.it/Pq89sXb', affiliateSource:'myntra', inStock:true,
+    affiliateUrl:'https://myntr.it/Pq89sXb', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p024', name:"Anouk Women Ethnic Motifs Embroidered Yoke Design Cotton Straight Kurta", brand:'Anouk',
@@ -261,7 +265,7 @@ export const products: Product[] = [
     category:'fashion', tags:['kurta','cotton','anouk','daily wear','ethnic'],
     description:'Anouk Ethnic Motifs Embroidered Yoke Design Cotton Straight Kurta — 1,700 verified-buyer ratings at 4.4★ on Myntra. Breathable pure cotton for office, college and home.',
     features:['Ethnic motifs embroidered yoke','100% pure cotton fabric','Breathable weave','Straight comfortable fit','Machine washable'],
-    affiliateUrl:'https://myntr.it/DZsvT5n', affiliateSource:'myntra', inStock:true,
+    affiliateUrl:'https://myntr.it/DZsvT5n', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p025', name:"Tokyo Talkies Women Purple Top with Trousers", brand:'Tokyo Talkies',
@@ -270,7 +274,7 @@ export const products: Product[] = [
     category:'fashion', tags:['co-ord','western','set','trousers','casual','purple'],
     description:'Tokyo Talkies Women Purple Top with Trousers — a knit co-ord set, 705 ratings at 4.2★ on Myntra. Relaxed two-piece western look for outings and travel.',
     features:['Purple top with trousers','Knit co-ord set','Relaxed modern fit','Soft breathable fabric','Elastic waistband comfort'],
-    affiliateUrl:'https://myntr.it/Sq6J24g', affiliateSource:'myntra', badge:'new', inStock:true,
+    affiliateUrl:'https://myntr.it/Sq6J24g', affiliateSource:'myntra', badge:'new', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p031', name:"Milton Steel Seal Airtight Kitchen Storage Containers Set of 6 (500ml)", brand:'Milton',
@@ -280,7 +284,7 @@ export const products: Product[] = [
     description:'Milton Steel Seal Airtight Kitchen Storage Containers, set of 6 × 500ml — 100+ bought in the past month on Amazon. Airtight and stackable for dal, rice, atta and snacks.',
     features:['Airtight leak-proof lids','Stackable space-saving design','Set of 6, 500ml each','Keeps staples fresh','Easy to clean'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0D982SKLS', affiliateSource:'amazon', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B0D982SKLS', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p035', name:"Kalsigate Glass Grocery Container 1000ml — Pack of 4", brand:'Kalsigate',
@@ -289,7 +293,7 @@ export const products: Product[] = [
     category:'home', tags:['jars','glass','storage','kitchen','kalsigate'],
     description:'Kalsigate Glass Grocery Container 1000ml, pack of 4 — glass, airtight with silver lids, 69% off on Flipkart. Clear jars for spices, dry fruits, coffee and tea.',
     features:['Premium thick glass jars','Airtight silver lids','1000ml capacity each','Pack of 4','Food-safe & odour-free'],
-    affiliateUrl:'https://fktr.in/1mgyUwe', affiliateSource:'flipkart', inStock:true,
+    affiliateUrl:'https://fktr.in/1mgyUwe', affiliateSource:'flipkart', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p037', name:"Organic India Tulsi Green Tea Bags 25N", brand:'Organic India',
@@ -299,7 +303,7 @@ export const products: Product[] = [
     description:'Organic India Tulsi Green Tea, 25 tea bags — 4.4★ from 5,875 ratings on Amazon. Certified organic Tulsi for calm energy and gentle detox, smooth and non-bitter.',
     features:['Certified organic Tulsi leaves','25 tea bags per pack','Gentle detox & digestion support','Smooth, non-bitter taste','No added flavours'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0779RRDV3', affiliateSource:'amazon', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B0779RRDV3', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p039', name:"OZiva Plant Protein Powder for Women 500g — Chocolate", brand:'OZiva',
@@ -309,7 +313,7 @@ export const products: Product[] = [
     description:"OZiva Plant Protein Powder for Women, 500g Chocolate — OZiva is a leading plant-protein brand, and protein is the #1 January fitness category. 25g plant protein per serve, no added sugar.",
     features:['25g plant protein per serve','Pea + flaxseed + vitamins','No added sugar','Supports hair, skin & strength','FSSAI certified'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0D547ZM4L', affiliateSource:'amazon', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B0D547ZM4L', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p041', name:"Lavie Women's Marma Sling Bag", brand:'Lavie',
@@ -318,7 +322,7 @@ export const products: Product[] = [
     category:'bags', tags:['sling bag','lavie','women','daily','fashion'],
     description:'Lavie Marma Horizontal Medium Sling Bag — in stock on Myntra at 4.2–4.4★ across variants. Compact, lightweight and chic for everyday carry.',
     features:['Premium faux leather','Adjustable sling strap','2 main compartments','Lightweight daily carry','1 year brand warranty'],
-    affiliateUrl:'https://myntr.it/yZTa1zm', affiliateSource:'myntra', badge:'new', inStock:true,
+    affiliateUrl:'https://myntr.it/yZTa1zm', affiliateSource:'myntra', badge:'new', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p049', name:"Niku Skin Friendly Ultra Soft 3 Feet Teddy Bear — Pink, 85cm", brand:'Niku',
@@ -328,7 +332,7 @@ export const products: Product[] = [
     description:'Niku Skin Friendly Ultra Soft 3 Feet Teddy Bear, Pink 85cm — 1,000+ bought in the past month on Amazon with 2,876 ratings. Super-soft plush, the perfect December gift.',
     features:['3 feet tall, super soft plush','Skin-friendly fabric','Safe, child-friendly stitching','Washable & durable','Perfect birthday gift'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0C8FXF89K', affiliateSource:'amazon', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B0C8FXF89K', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p050', name:"EIO 100% Cotton Baby Rompers Sleepsuits Pack of 3 — Long Sleeve", brand:'EIO',
@@ -338,7 +342,7 @@ export const products: Product[] = [
     description:"EIO 100% Cotton Baby Rompers Sleepsuits, pack of 3, long sleeve — Amazon's Best Seller in Baby Boys' Sleepsuits with 10,482 ratings. Winter-appropriate full sleeves, front snap buttons, 100% cotton.",
     features:['100% soft cotton','Pack of 3 rompers','Long sleeves for winter','Easy snap-button closure','Gentle on baby skin'],
     // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07MB9NH9T', affiliateSource:'amazon', inStock:true,
+    affiliateUrl:'https://www.amazon.in/dp/B07MB9NH9T', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
 ];
 

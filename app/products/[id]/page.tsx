@@ -115,7 +115,14 @@ export default function ProductDetailPage({ params }: Props) {
       '@type': 'Offer',
       price: product.price,
       priceCurrency: 'INR',
-      availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      /* Stock is the 7 Dec 2026 merchant check. 'unknown' (Amazon
+         cloud-blocked / variant mismatch) omits availability entirely —
+         never claim a stock status we did not verify. */
+      ...(product.stockStatus !== 'unknown' && {
+        availability: product.stockStatus === 'in'
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/OutOfStock',
+      }),
       url: product.affiliateUrl,
     },
     aggregateRating: {
@@ -157,6 +164,11 @@ export default function ProductDetailPage({ params }: Props) {
               />
               {(product.badge || product.discount > 0) && (
                 <TagBadge label={product.badge ? badgeLabel[product.badge] : `-${product.discount}%`} />
+              )}
+              {product.stockStatus === 'out' && (
+                <span className={`absolute left-2.5 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold leading-none tracking-wide shadow-sm bg-ink text-ivory ${(product.badge || product.discount > 0) ? 'top-11' : 'top-2.5'}`}>
+                  Out of stock
+                </span>
               )}
               <WishlistButton productId={product.id} productName={product.name} />
             </div>
@@ -246,22 +258,43 @@ export default function ProductDetailPage({ params }: Props) {
                 {savings > 0 && (
                   <div className="flex justify-between"><span className="text-ink-soft font-sans">You save</span><span className="text-jewel font-semibold">₹{savings.toLocaleString('en-IN')}</span></div>
                 )}
-                <div className="flex justify-between"><span className="text-ink-soft font-sans">Stock</span><span className={product.inStock ? 'text-jewel font-semibold font-sans' : 'text-terracotta font-sans'}>{product.inStock ? 'In Stock' : 'Out of Stock'}</span></div>
+                {/* Stock is the 7 Dec 2026 merchant check. 'unknown' shows no
+                    stock row at all — never a guessed status. */}
+                {product.stockStatus !== 'unknown' && (
+                  <>
+                    <div className="flex justify-between"><span className="text-ink-soft font-sans">Stock</span><span className={product.stockStatus === 'in' ? 'text-jewel font-semibold font-sans' : 'text-terracotta font-semibold font-sans'}>{product.stockStatus === 'in' ? `In stock at ${policy.label}` : 'Out of stock'}</span></div>
+                    <p className="text-right text-[11px] text-ink-soft/70 -mt-1">Stock checked {product.stockChecked}</p>
+                  </>
+                )}
               </div>
 
-              <a
-                href={product.affiliateUrl}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                className="btn-press btn-sheen flex items-center justify-center gap-2 w-full py-4 rounded-lg text-ivory text-base font-medium transition-all hover:opacity-90"
-                style={{ backgroundColor: src.color }}
-              >
-                View on {src.label}
-                <ArrowUpRight size={16} />
-              </a>
+              {product.stockStatus === 'out' ? (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="btn-press flex items-center justify-center gap-2 w-full py-4 rounded-lg text-ivory text-base font-medium opacity-60 cursor-not-allowed"
+                  style={{ backgroundColor: src.color }}
+                >
+                  Out of stock on {src.label}
+                </button>
+              ) : (
+                <a
+                  href={product.affiliateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  className="btn-press btn-sheen flex items-center justify-center gap-2 w-full py-4 rounded-lg text-ivory text-base font-medium transition-all hover:opacity-90"
+                  style={{ backgroundColor: src.color }}
+                >
+                  View on {src.label}
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
 
               <p className="text-center text-xs text-ink-soft/70">
-                Clicking takes you to {src.label} — secure checkout
+                {product.stockStatus === 'out'
+                  ? `Currently unavailable on ${src.label}`
+                  : `Clicking takes you to ${src.label} — secure checkout`}
               </p>
 
               <div className="space-y-2.5 pt-3 border-t border-stone">
@@ -324,15 +357,27 @@ export default function ProductDetailPage({ params }: Props) {
             <p className="text-xs text-jewel font-medium mt-0.5">Save ₹{savings.toLocaleString('en-IN')}</p>
           )}
         </div>
-        <a
-          href={product.affiliateUrl}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          className="btn-press flex items-center justify-center gap-1.5 px-6 py-3 rounded-full text-ivory text-sm font-medium flex-shrink-0"
-          style={{ backgroundColor: src.color }}
-        >
-          View on {src.label}
-        </a>
+        {product.stockStatus === 'out' ? (
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            className="btn-press flex items-center justify-center gap-1.5 px-6 py-3 rounded-full text-ivory text-sm font-medium flex-shrink-0 opacity-60 cursor-not-allowed"
+            style={{ backgroundColor: src.color }}
+          >
+            Out of stock on {src.label}
+          </button>
+        ) : (
+          <a
+            href={product.affiliateUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="btn-press flex items-center justify-center gap-1.5 px-6 py-3 rounded-full text-ivory text-sm font-medium flex-shrink-0"
+            style={{ backgroundColor: src.color }}
+          >
+            View on {src.label}
+          </a>
+        )}
       </div>
       <div className="lg:hidden h-20" aria-hidden="true" />
     </>

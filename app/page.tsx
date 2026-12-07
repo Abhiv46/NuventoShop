@@ -58,8 +58,10 @@ export default function HomePage() {
   const homeWellness = takeFull([...getProductsByCategory('home'), ...getProductsByCategory('wellness')], 5);
   /* Top discounts run AFTER the category rails: its pool is every deal, so
      running it first eats the fashion/beauty products to their cap and
-     starves the category rails (fashion came out empty in the first pass). */
-  const topDeals = takeFull([...products].filter(isDeal).sort((a, b) => b.discount - a.discount), 10);
+     starves the category rails (fashion came out empty in the first pass).
+     Out-of-stock products are excluded here — a deal you cannot buy is not
+     a deal (stock checked 7 Dec 2026; they still show elsewhere, badged). */
+  const topDeals = takeFull([...products].filter((p) => isDeal(p) && p.stockStatus !== 'out').sort((a, b) => b.discount - a.discount), 10);
   const moreDeals = takeFull(products.filter((p) => !featured.some((f) => f.id === p.id) && isDeal(p)), 10);
   /* Curated edits — real filters over the live catalogue, nothing invented.
      The card image is the first item from the edit's lead category (an

@@ -42,6 +42,13 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         {(badge || hasDiscount) && (
           <TagBadge label={badge ? badge.label : `-${product.discount}%`} dark={badge?.dark} />
         )}
+        {/* Stock badge — verified 7 Dec 2026 on the merchant page. 'unknown'
+            (Amazon cloud-blocked / variant mismatch) shows NO badge at all. */}
+        {product.stockStatus === 'out' && (
+          <span className={`absolute left-2.5 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold leading-none tracking-wide shadow-sm bg-ink text-ivory ${(badge || hasDiscount) ? 'top-11' : 'top-2.5'}`}>
+            Out of stock
+          </span>
+        )}
         <WishlistButton productId={product.id} productName={product.name} />
       </Link>
       <div className="p-3.5 flex flex-col flex-1 gap-1.5 border-t border-stone-dark/60">
