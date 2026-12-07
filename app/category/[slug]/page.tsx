@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ProductImage from '@/components/ProductImage';
-import { getCategoryBySlug, getProductsByCategory, getCategoryProductCount, getCategoryMaxDiscount, getVisibleCategories } from '@/lib/data';
+import { getCategoryBySlug, getProductsByCategory, getCategoryMaxDiscount, getVisibleCategories } from '@/lib/data';
 import CategorySort from '@/components/CategorySort';
 import { AdBanner } from '@/components/AdSense';
 import { ChevronRight } from 'lucide-react';
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) return { title: 'Category Not Found' };
   return {
     title: `${cat.name} – Best Deals | NuventoShop`,
-    description: `${cat.description} Shop ${getCategoryProductCount(cat.id)} curated products at best prices.`,
+    description: `${cat.description} Shop curated products at best prices.`,
   };
 }
 
@@ -54,10 +54,10 @@ export default function CategoryPage({ params }: Props) {
           <span className="flex w-12 h-12 items-center justify-center rounded-2xl bg-jewel-light text-2xl shadow-sm">{cat.emoji}</span>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">{cat.name}</h1>
           <p className="text-ink-soft leading-relaxed">{cat.description}</p>
+          {/* No product counts anywhere (owner: never show how many products a
+              category has) — only the discount pill, when a buyable product
+              in this category actually carries one. */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="rounded-full bg-ivory border border-stone-dark px-3 py-1 text-xs font-semibold text-ink">
-              {items.length} {items.length === 1 ? 'product' : 'products'}
-            </span>
             {maxDiscount > 0 && (
               <span className="rounded-full bg-terracotta px-3 py-1 text-xs font-bold text-ivory">
                 Up to {maxDiscount}% off

@@ -4,7 +4,7 @@ import ProductImage from '@/components/ProductImage';
 import Reveal from '@/components/Reveal';
 import SectionHeader from '@/components/SectionHeader';
 import { ArrowRight, ShieldCheck, Search as SearchIcon, Clock3, Sparkles, Star, Flame } from 'lucide-react';
-import { products, getVisibleCategories, getFeaturedProducts, getProductsByCategory, getCategoryProductCount, getCategoryMaxDiscount, getMaxDiscount, getUnderPriceProducts, sourceLabels, type Product } from '@/lib/data';
+import { products, getVisibleCategories, getFeaturedProducts, getProductsByCategory, getCategoryMaxDiscount, getMaxDiscount, getUnderPriceProducts, sourceLabels, type Product } from '@/lib/data';
 import ProductCard from '@/components/ProductCard';
 import BrandRow from '@/components/BrandRow';
 import TrustBar from '@/components/TrustBar';
@@ -74,17 +74,30 @@ export default function HomePage() {
     const items = products.filter((p) => e.cats.includes(p.category) && p.price <= e.max);
     const lead = items.find((p) => p.id !== heroDeal?.id && p.category === e.cats[0])
       ?? items.find((p) => p.id !== heroDeal?.id) ?? items[0];
-    return { ...e, count: items.length, image: lead?.image ?? '' };
+    return { ...e, image: lead?.image ?? '' };
   });
   const maxDiscount = getMaxDiscount();
   const storeCount = new Set(products.map((p) => p.affiliateSource)).size;
-  /* Top brands by real max discount in the live catalogue — honest "Up to X% off" */
-  const brandRow = Array.from(
-    products.reduce((m, p) => m.set(p.brand, Math.max(m.get(p.brand) ?? 0, p.discount)), new Map<string, number>())
-  ).map(([brand, discount]) => ({ brand, discount }))
-    .filter((b) => b.discount > 0)
-    .sort((a, b) => b.discount - a.discount)
-    .slice(0, 8);
+  /* Top brands by real max discount in the live catalogue — honest "Up to X% off".
+     The discount is the max among products a shopper can actually buy: an
+     out-of-stock product never contributes. The row is the top 8 deal brands,
+     PLUS any brand whose products are all out of stock — those tiles stay
+     visible (the brand still exists) but carry no discount claim at all,
+     just a neutral "Shop the collection" line. */
+  const brandStats = Array.from(
+    products.reduce((m, p) => {
+      const cur = m.get(p.brand) ?? { discount: 0, buyable: false };
+      if (p.stockStatus !== 'out') {
+        cur.buyable = true;
+        cur.discount = Math.max(cur.discount, p.discount);
+      }
+      return m.set(p.brand, cur);
+    }, new Map<string, { discount: number; buyable: boolean }>())
+  ).map(([brand, { discount, buyable }]) => ({ brand, discount, buyable }));
+  const brandRow = [
+    ...brandStats.filter((b) => b.buyable).sort((a, b) => b.discount - a.discount).slice(0, 8),
+    ...brandStats.filter((b) => !b.buyable).sort((a, b) => a.brand.localeCompare(b.brand)),
+  ].map(({ brand, discount }) => ({ brand, discount }));
   const visibleCategories = getVisibleCategories();
 
   /* Hero — full-width offer banner led by a beauty bestseller with a real
@@ -167,13 +180,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Honest stats — computed from the live catalogue, never hardcoded */}
-          <dl className="grid grid-cols-3 gap-4 pt-6 max-w-2xl">
-            <div>
-              <dt className="sr-only">Hand-picked deals</dt>
-              <dd className="font-display text-2xl sm:text-3xl font-bold text-jewel-dark">{products.length}</dd>
-              <dd className="text-xs text-ink-soft mt-0.5">Hand-picked deals</dd>
-            </div>
+          {/* Honest stats — computed from the live catalogue, never hardcoded.
+              No product counts are shown anywhere (owner: never show how many
+              products a category — or the site — has). */}
+          <dl className="grid grid-cols-2 gap-4 pt-6 max-w-2xl">
             <div>
               <dt className="sr-only">Trusted stores</dt>
               <dd className="font-display text-2xl sm:text-3xl font-bold text-jewel-dark">{storeCount}</dd>
@@ -198,7 +208,6 @@ export default function HomePage() {
                 <ProductImage src={cat.image} alt={cat.name} fill sizes="80px" className="object-contain p-1.5 bg-white transition-transform duration-300 group-hover:scale-110" />
               </span>
               <span className="text-xs font-semibold text-ink text-center leading-tight group-hover:text-terracotta transition-colors duration-200">{cat.name.split('&')[0].trim()}</span>
-              <span className="text-[11px] text-ink-soft -mt-1">{getCategoryProductCount(cat.id)} items</span>
             </Link>
           ))}
         </div>
@@ -236,7 +245,6 @@ export default function HomePage() {
                 )}
                 <div className="absolute bottom-4 left-4 text-ivory">
                   <p className="font-bold text-base">{cat.name.split('&')[0].trim()}</p>
-                  <p className="text-xs opacity-80 mt-0.5">{getCategoryProductCount(cat.id)} items</p>
                 </div>
               </Link>
             </Reveal>
@@ -304,8 +312,10 @@ export default function HomePage() {
                 <div className="absolute bottom-4 left-4 right-4 text-ivory">
                   <p className="font-display text-xl font-bold leading-tight">{e.title}</p>
                   <p className="text-xs opacity-80 mt-1">{e.subtitle}</p>
+                  {/* No counts anywhere (owner: never show how many products an
+                      edit — or a category — has). Just a plain CTA. */}
                   <p className="text-xs font-bold text-turmeric mt-2 inline-flex items-center gap-1">
-                    {e.count} deals <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                    Shop the edit <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
                   </p>
                 </div>
               </Link>
@@ -341,7 +351,7 @@ export default function HomePage() {
 
       <section className="bg-ink text-ivory py-10 sm:py-12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal><SectionHeader eyebrow="Keep exploring" title="More deals you'll love" href="/products" linkLabel={`Shop all ${products.length} deals`} dark /></Reveal>
+          <Reveal><SectionHeader eyebrow="Keep exploring" title="More deals you'll love" href="/products" linkLabel="Shop all deals" dark /></Reveal>
           <div className={denseGrid}>
             {moreDeals.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
           </div>

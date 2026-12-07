@@ -39,10 +39,9 @@ export default function CategorySort({ items, categoryName }: { items: Product[]
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-stone-dark/60">
-        <p className="text-sm text-ink-soft">
-          Showing <span className="font-semibold text-ink">{sorted.length}</span> {sorted.length === 1 ? 'deal' : 'deals'} in {categoryName}
-        </p>
+      {/* No counts anywhere (owner: never show how many products a category
+          has) — the sort control sits on the right. */}
+      <div className="flex flex-wrap items-center justify-end gap-3 mb-6 pb-4 border-b border-stone-dark/60">
         <div className="flex items-center gap-2">
           <ArrowUpDown size={15} className="text-ink-soft" />
           <label className="text-sm font-medium text-ink-soft">Sort by</label>

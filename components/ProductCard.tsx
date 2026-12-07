@@ -43,13 +43,16 @@ export default function ProductCard({ product, priority = false }: { product: Pr
           className="product-img object-contain p-3"
           priority={priority}
         />
-        {(badge || hasDiscount) && (
+        {/* Editorial badge (Bestseller/Trending) is not a discount claim, so it
+            stays; the "-% off" badge is hidden for out-of-stock products —
+            a discount on something you cannot buy is a contradiction. */}
+        {(badge || (hasDiscount && !isOut)) && (
           <TagBadge label={badge ? badge.label : `-${product.discount}%`} dark={badge?.dark} />
         )}
         {/* Stock badge — verified 7 Dec 2026 on the merchant page. 'unknown'
             (Amazon cloud-blocked / variant mismatch) shows NO badge at all. */}
         {product.stockStatus === 'out' && (
-          <span className={`absolute left-2.5 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold leading-none tracking-wide shadow-sm bg-ink text-ivory ${(badge || hasDiscount) ? 'top-11' : 'top-2.5'}`}>
+          <span className={`absolute left-2.5 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold leading-none tracking-wide shadow-sm bg-ink text-ivory ${badge ? 'top-11' : 'top-2.5'}`}>
             Out of stock
           </span>
         )}
@@ -68,7 +71,9 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         </div>
         <div className="flex items-baseline gap-1.5 flex-wrap font-mono-price">
           <span className="text-base font-semibold text-ink">₹{product.price.toLocaleString('en-IN')}</span>
-          {hasDiscount && (
+          {/* Struck-through MRP + "% off" are discount advertising — hidden for
+              out-of-stock products, whose price is shown plainly. */}
+          {hasDiscount && !isOut && (
             <>
               <span className="text-xs text-ink-soft/60 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>
               <span className="text-xs font-bold text-[#067d3b]">{product.discount}% off</span>

@@ -42,7 +42,15 @@ export default function BrandRow({ brands }: { brands: { brand: string; discount
             className="card-lift group shrink-0 snap-start w-[160px] sm:w-[180px] rounded-2xl border border-stone-dark bg-white px-5 py-5 shadow-[0_8px_24px_rgba(43,20,32,0.08)]"
           >
             <p className="font-display text-lg font-bold text-ink leading-tight line-clamp-2">{brand}</p>
-            <p className="text-xs font-bold text-terracotta mt-2">Up to {discount}% off</p>
+            {/* "Up to X% off" only when a buyable product of this brand actually
+                carries that discount (computed in app/page.tsx, out-of-stock
+                excluded). Otherwise a neutral line — never a discount claim
+                for a brand whose products cannot be bought. */}
+            {discount > 0 ? (
+              <p className="text-xs font-bold text-terracotta mt-2">Up to {discount}% off</p>
+            ) : (
+              <p className="text-xs font-medium text-ink-soft mt-2">Shop the collection</p>
+            )}
           </Link>
         ))}
       </div>

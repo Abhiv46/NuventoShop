@@ -358,14 +358,18 @@ export const getProductById        = (id: string)  => products.find(p => p.id ==
 export const getProductsByCategory = (cat: string) => products.filter(p => p.category === cat);
 export const getCategoryBySlug     = (slug: string) => categories.find(c => c.slug === slug);
 export const getCategoryProductCount = (catId: string) => products.filter(p => p.category === catId).length;
-export const getCategoryMaxDiscount = (catId: string) => Math.max(0, ...products.filter(p => p.category === catId).map(p => p.discount));
+/* "Up to X% off" claims must only come from products a shopper can actually
+   buy — out-of-stock products never contribute to a discount claim. */
+export const getCategoryMaxDiscount = (catId: string) => Math.max(0, ...products.filter(p => p.category === catId && p.stockStatus !== 'out').map(p => p.discount));
 /* Categories that actually have products — empty categories (e.g. jewellery
    until its products land) must never render a section, tile or nav link. */
 export const getVisibleCategories = () => categories.filter((c) => getCategoryProductCount(c.id) > 0);
-export const getMaxDiscount = () => Math.max(...products.map(p => p.discount));
+export const getMaxDiscount = () => Math.max(...products.filter(p => p.stockStatus !== 'out').map(p => p.discount));
 export const getUnderPriceProducts = (max: number) => products.filter(p => p.price < max);
 export const getFeaturedProducts   = () => products.filter(p => p.badge === 'bestseller' || p.badge === 'trending').slice(0, 10);
-export const getRelatedProducts    = (p: Product)  => products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+/* "Similar products" never recommends a product a shopper cannot buy —
+   out-of-stock products are excluded, so the rail is deterministic. */
+export const getRelatedProducts    = (p: Product)  => products.filter(x => x.category === p.category && x.id !== p.id && x.stockStatus !== 'out').slice(0, 4);
 export const searchProducts        = (q: string)   => {
   const lq = q.toLowerCase().trim();
   if (!lq) return products;

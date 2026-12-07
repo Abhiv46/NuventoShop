@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
-import { searchProducts, categories, products } from '@/lib/data';
+import { searchProducts, categories } from '@/lib/data';
 import ProductCard from '@/components/ProductCard';
 import Reveal from '@/components/Reveal';
 import { AdBanner } from '@/components/AdSense';
@@ -21,7 +21,8 @@ export default function SearchPage({ searchParams }: { searchParams: { q?: strin
         {q ? <>Results for &ldquo;{q}&rdquo;</> : 'Search deals'}
       </h1>
       <p className="text-ink-soft mt-2 mb-6">
-        {q ? `${results.length} ${results.length === 1 ? 'product' : 'products'} found` : `${products.length} hand-picked deals to search through`}
+        {/* No counts anywhere (owner: never show how many products match). */}
+        {q ? 'Deals matching your search' : 'Hand-picked deals to search through'}
       </p>
       <AdBanner className="mb-6" />
 

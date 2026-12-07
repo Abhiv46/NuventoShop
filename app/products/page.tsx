@@ -130,8 +130,9 @@ export default function ProductsPage({ searchParams }: { searchParams: { filter?
       <p className="eyebrow">{edit ? 'Curated edit' : 'All deals'}</p>
       <h1 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">{edit ? edit.title : 'All products'}</h1>
       <p className="text-ink-soft mt-2 mb-6">
-        {edit ? edit.subtitle : `${filtered.length} ${filtered.length === 1 ? 'product' : 'products'} found`}
-        {edit && ` · ${filtered.length} deals in this edit`}
+        {/* No counts anywhere (owner: never show how many products match) —
+            just the edit subtitle, or a plain line for the full catalogue. */}
+        {edit ? edit.subtitle : 'Hand-picked deals from Amazon, Flipkart, Myntra & Nykaa — checked every week.'}
       </p>
       <AdBanner className="mb-6" />
 
@@ -187,14 +188,17 @@ export default function ProductsPage({ searchParams }: { searchParams: { filter?
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-stone-dark/60">
-        <p className="text-sm text-ink-soft">
-          Showing <span className="font-semibold text-ink">{filtered.length}</span> of {products.length} deals
-          {hasFilters && (
-            <Link href="/products" className="ml-3 inline-flex items-center gap-1 font-medium text-terracotta hover:underline underline-offset-2">
+        {/* No "Showing N of M deals" count (owner: no counts anywhere). The
+            Clear-filters link only appears when a filter is active. */}
+        {hasFilters ? (
+          <p className="text-sm text-ink-soft">
+            <Link href="/products" className="inline-flex items-center gap-1 font-medium text-terracotta hover:underline underline-offset-2">
               <X size={13} /> Clear all filters
             </Link>
-          )}
-        </p>
+          </p>
+        ) : (
+          <p className="text-sm text-ink-soft">All deals, checked every week.</p>
+        )}
         <div className="flex items-center gap-2">
           <ArrowUpDown size={15} className="text-ink-soft" />
           <label htmlFor="sort" className="text-sm font-medium text-ink-soft">Sort by</label>

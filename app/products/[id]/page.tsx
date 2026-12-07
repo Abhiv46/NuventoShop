@@ -73,9 +73,13 @@ export default function ProductDetailPage({ params }: Props) {
     return 5;
   };
   const completeLook = (() => {
+    /* Every branch excludes out-of-stock products — a recommendation must
+       never offer something a shopper cannot buy. If a branch ends up
+       empty, the rail is hidden (the section only renders when length > 0). */
+    const buyable = (x: Product) => x.stockStatus !== 'out';
     if (product.category === 'beauty') {
       return products
-        .filter((x) => x.category === 'beauty' && x.id !== product.id)
+        .filter((x) => x.category === 'beauty' && x.id !== product.id && buyable(x))
         .sort((a, b) => routineRank(a.name) - routineRank(b.name) || a.price - b.price)
         .slice(0, 4);
     }
@@ -84,19 +88,19 @@ export default function ProductDetailPage({ params }: Props) {
     const byDiscount = (a: Product, b: Product) => b.discount - a.discount;
     if (product.category === 'fashion') {
       return products
-        .filter((x) => (x.category === 'bags' || x.category === 'footwear') && isOutfitAccessory(x) && !isLuggage(x) && inBand(x))
+        .filter((x) => (x.category === 'bags' || x.category === 'footwear') && isOutfitAccessory(x) && !isLuggage(x) && inBand(x) && buyable(x))
         .sort(byDiscount)
         .slice(0, 4);
     }
     if (product.category === 'bags') {
       return products
-        .filter((x) => (x.category === 'fashion' || (x.category === 'footwear' && isOutfitAccessory(x))) && inBand(x))
+        .filter((x) => (x.category === 'fashion' || (x.category === 'footwear' && isOutfitAccessory(x))) && inBand(x) && buyable(x))
         .sort(byDiscount)
         .slice(0, 4);
     }
     if (product.category === 'footwear') {
       return products
-        .filter((x) => (x.category === 'fashion' || (x.category === 'bags' && isOutfitAccessory(x) && !isLuggage(x))) && inBand(x))
+        .filter((x) => (x.category === 'fashion' || (x.category === 'bags' && isOutfitAccessory(x) && !isLuggage(x))) && inBand(x) && buyable(x))
         .sort(byDiscount)
         .slice(0, 4);
     }
@@ -162,11 +166,13 @@ export default function ProductDetailPage({ params }: Props) {
                 className="object-contain p-6"
                 priority
               />
-              {(product.badge || product.discount > 0) && (
+              {/* Editorial badge stays (not a discount claim); the "-% off"
+                  badge is hidden for out-of-stock products. */}
+              {(product.badge || (product.discount > 0 && product.stockStatus !== 'out')) && (
                 <TagBadge label={product.badge ? badgeLabel[product.badge] : `-${product.discount}%`} />
               )}
               {product.stockStatus === 'out' && (
-                <span className={`absolute left-2.5 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold leading-none tracking-wide shadow-sm bg-ink text-ivory ${(product.badge || product.discount > 0) ? 'top-11' : 'top-2.5'}`}>
+                <span className={`absolute left-2.5 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold leading-none tracking-wide shadow-sm bg-ink text-ivory ${product.badge ? 'top-11' : 'top-2.5'}`}>
                   Out of stock
                 </span>
               )}
@@ -199,14 +205,17 @@ export default function ProductDetailPage({ params }: Props) {
             <div className="bg-white rounded-2xl p-5 space-y-1.5 border border-stone-dark shadow-sm">
               <div className="flex items-baseline gap-3 font-mono-price">
                 <span className="text-3xl font-semibold text-ink">₹{product.price.toLocaleString('en-IN')}</span>
-                {product.discount > 0 && savings > 0 && (
+                {/* Discount advertising (struck-through MRP, "% off", "You save")
+                    is hidden for out-of-stock products — a discount on something
+                    you cannot buy is a contradiction. Price shown plainly. */}
+                {product.discount > 0 && savings > 0 && product.stockStatus !== 'out' && (
                   <>
                     <span className="text-ink-soft/60 line-through text-lg">₹{product.originalPrice.toLocaleString('en-IN')}</span>
                     <span className="text-sm font-bold text-[#067d3b]">{product.discount}% off</span>
                   </>
                 )}
               </div>
-              {savings > 0 && (
+              {savings > 0 && product.stockStatus !== 'out' && (
                 <p className="text-jewel font-medium text-sm">
                   You save ₹{savings.toLocaleString('en-IN')} ({product.discount}% off)
                 </p>
