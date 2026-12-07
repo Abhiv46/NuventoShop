@@ -30,7 +30,7 @@ export const categories: Category[] = [
   { id:'home',     name:'Home & Decor',             slug:'home-decor',            emoji:'🏡', description:'Beautiful home decor & kitchen essentials',        image:'https://m.media-amazon.com/images/I/51+keAqHROL._SL500_.jpg' },
   { id:'wellness', name:'Health & Wellness',        slug:'health-wellness',       emoji:'🌿', description:'Vitamins, supplements & fitness products',         image:'https://images.apollo247.in/pub/media//catalog/product/h/i/him0706_1.jpg?tr=q-75,f-auto,w-250,c-at_max' },
   { id:'bags',     name:'Bags & Handbags',          slug:'bags-handbags',         emoji:'👜', description:'Trendy handbags, clutches, totes & backpacks',     image:'https://m.media-amazon.com/images/I/91gyKG5L5uL.jpg' },
-  { id:'footwear', name:'Footwear',                 slug:'footwear',              emoji:'👠', description:'Heels, flats, sandals & ethnic footwear',          image:'https://m.media-amazon.com/images/I/81KN28EtnVL._SL1500_.jpg' },
+  { id:'footwear', name:'Footwear',                 slug:'footwear',              emoji:'👠', description:'Heels, flats, sandals & ethnic footwear',          image:'https://m.media-amazon.com/images/I/51uC0LOtsHL._SL1500_.jpg' },
   { id:'baby',     name:'Baby & Kids',              slug:'baby-kids',             emoji:'👶', description:'Safe & fun products for your little ones',         image:'https://m.media-amazon.com/images/I/51e-wTCUomL.jpg' },
 ];
 
@@ -106,7 +106,7 @@ export const products: Product[] = [
   {
     id:'p044', name:"Asian Firefly-10 Women's Running Shoes Sneakers", brand:'Asian',
     price:681, originalPrice:1599, discount:57, rating:4.3, reviews:3600,
-    image:'https://m.media-amazon.com/images/I/81KN28EtnVL._SL1500_.jpg',
+    image:'https://m.media-amazon.com/images/I/51uC0LOtsHL._SL1500_.jpg',
     category:'footwear', tags:['sneakers','running','asian','sports','shoes','firefly'],
     description:"Asian Firefly-10 running shoes for women — Amazon's #1 Best Seller in Women's Sneakers with 100+ bought in the past month. Lightweight mesh with a memory-foam insole for walks and workouts.",
     features:['Breathable mesh upper','Memory-foam cushioned insole','Lightweight flexible sole','Anti-slip outsole grip','Available in UK sizes 3-8'],

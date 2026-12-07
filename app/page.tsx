@@ -22,12 +22,22 @@ const trustStrip = ['Amazon', 'Flipkart', 'Myntra', 'Nykaa'];
 const denseGrid = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4';
 
 export default function HomePage() {
-  /* Deal rails show only real discounts (a 0%-off item is not a deal), and
-     each product appears in at most 2 rails — rails are filled greedily in
-     page order so the homepage shows distinct products, not the same ten. */
+  /* Homepage rails — full rows only, no repetition:
+     - the hero product counts as an appearance, so it never shows in a rail;
+     - each product appears in at most 2 rails (hero + rails counted together);
+     - every rail is trimmed to a full row of 5 (or 10); a rail with fewer
+       than 5 distinct products renders nothing;
+     - "Today's best deals" is the top discounts overall (only 3 products
+       carry the 'deal' badge, so the badge alone can't fill a row);
+     - home (3 products) and wellness (3) share one rail — neither can fill
+       a row alone; "New arrivals" is gone for the same reason (only 2
+       'new' products exist) — those products still show in other rails. */
   const isDeal = (p: Product) => p.discount > 0;
+  const featured = getFeaturedProducts();
+  const heroDeal = featured.find((p) => p.category === 'beauty' && p.discount > 0) ?? featured[0];
   const shown = new Map<string, number>();
-  const take = (list: Product[], n: number) => {
+  if (heroDeal) shown.set(heroDeal.id, 2);
+  const takeFull = (list: Product[], n: number) => {
     const picked: Product[] = [];
     for (const p of list) {
       if (picked.length >= n) break;
@@ -35,19 +45,22 @@ export default function HomePage() {
       picked.push(p);
       shown.set(p.id, (shown.get(p.id) ?? 0) + 1);
     }
-    return picked;
+    const full = Math.floor(picked.length / 5) * 5;
+    for (const p of picked.slice(full)) shown.set(p.id, (shown.get(p.id) ?? 1) - 1);
+    return picked.slice(0, full);
   };
 
-  const featured = getFeaturedProducts();
-  const trending = take(featured.filter(isDeal), 10);
-  const under499 = take(getUnderPriceProducts(499).filter(isDeal), 10);
-  const under999 = take(products.filter((p) => p.price >= 499 && p.price < 999 && isDeal(p)), 10);
-  const topDeals = take(products.filter((p) => p.badge === 'deal' && isDeal(p)), 10);
-  const beauty = take(getProductsByCategory('beauty'), 5);
-  const fashion = take(getProductsByCategory('fashion'), 5);
-  const home = take(getProductsByCategory('home'), 5);
-  const newArrivals = take(products.filter((p) => p.badge === 'new'), 5);
-  const moreDeals = take(products.filter((p) => !featured.some((f) => f.id === p.id) && isDeal(p)), 10);
+  const trending = takeFull(featured.filter(isDeal), 10);
+  const under499 = takeFull(getUnderPriceProducts(499).filter(isDeal), 10);
+  const under999 = takeFull(products.filter((p) => p.price >= 499 && p.price < 999 && isDeal(p)), 10);
+  const beauty = takeFull(getProductsByCategory('beauty'), 5);
+  const fashion = takeFull(getProductsByCategory('fashion'), 5);
+  const homeWellness = takeFull([...getProductsByCategory('home'), ...getProductsByCategory('wellness')], 5);
+  /* Top discounts run AFTER the category rails: its pool is every deal, so
+     running it first eats the fashion/beauty products to their cap and
+     starves the category rails (fashion came out empty in the first pass). */
+  const topDeals = takeFull([...products].filter(isDeal).sort((a, b) => b.discount - a.discount), 10);
+  const moreDeals = takeFull(products.filter((p) => !featured.some((f) => f.id === p.id) && isDeal(p)), 10);
   /* Curated edits — real filters over the live catalogue, nothing invented.
      The card image is the first item from the edit's lead category (an
      outfit for the wedding edit) — never a backpack or luggage shot. */
@@ -57,7 +70,8 @@ export default function HomePage() {
     { key: 'skincare', title: 'Beginner skincare under ₹1,500', subtitle: 'Cleanse, treat, protect — start simple, under ₹1,500.', cats: ['beauty'], max: 1500 },
   ].map((e) => {
     const items = products.filter((p) => e.cats.includes(p.category) && p.price <= e.max);
-    const lead = items.find((p) => p.category === e.cats[0]) ?? items[0];
+    const lead = items.find((p) => p.id !== heroDeal?.id && p.category === e.cats[0])
+      ?? items.find((p) => p.id !== heroDeal?.id) ?? items[0];
     return { ...e, count: items.length, image: lead?.image ?? '' };
   });
   const maxDiscount = getMaxDiscount();
@@ -72,15 +86,15 @@ export default function HomePage() {
   const visibleCategories = getVisibleCategories();
 
   /* Hero — full-width offer banner led by a beauty bestseller with a real
-     discount (never baby nappies for a women's fashion & beauty shop). */
-  const heroDeal = featured.find((p) => p.category === 'beauty' && p.discount > 0) ?? featured[0];
+     discount (never baby nappies for a women's fashion & beauty shop).
+     heroDeal is picked above (before the rails) so it never repeats in them. */
   const heroSrc = heroDeal ? (sourceLabels[heroDeal.affiliateSource] ?? { label: 'Buy Now', color: '#B3164C' }) : null;
   const heroSavings = heroDeal ? heroDeal.originalPrice - heroDeal.price : 0;
 
   return (
     <>
       <div className="rose-gradient text-ivory py-2.5 px-4 overflow-hidden">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-sm font-bold tracking-wide text-center flex-wrap">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-center gap-2 text-sm font-bold tracking-wide text-center flex-wrap">
           <Flame size={16} className="text-turmeric flex-shrink-0" />
           Hand-picked deals, price-checked this week
           <Flame size={16} className="text-turmeric flex-shrink-0" />
@@ -89,7 +103,7 @@ export default function HomePage() {
 
       {/* ============ HERO — full-width offer banner, beauty bestseller led ============ */}
       {heroDeal && heroSrc && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
           <div className="relative overflow-hidden rounded-3xl rose-gradient text-ivory shadow-[0_24px_60px_-20px_rgba(43,20,32,0.45)]">
             <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
               <div className="absolute -top-20 -right-20 w-[380px] h-[380px] rounded-full bg-white/10 blur-3xl" />
@@ -173,7 +187,7 @@ export default function HomePage() {
       )}
 
       {/* Category circles — quick access */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-6">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-6">
         <p className="eyebrow mb-4">Browse categories</p>
         <div className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar fade-x-scroll pb-2">
           {visibleCategories.map((cat) => (
@@ -200,9 +214,9 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-2"><AdBanner /></div>
+      <div className="max-w-[1440px] mx-auto px-4 py-2"><AdBanner /></div>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <Reveal><SectionHeader eyebrow="Browse" title="Shop by category" href="/products" /></Reveal>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {visibleCategories.map((cat, i) => {
@@ -229,13 +243,13 @@ export default function HomePage() {
       </section>
 
       {/* Shop by brand — Nykaa-style brand row, "Up to X% off" from real live data */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <Reveal><SectionHeader eyebrow="Top brands" title="Shop by brand" href="/products" /></Reveal>
         <BrandRow brands={brandRow} />
       </section>
 
       <section className="bg-jewel-light/50 py-10 sm:py-12 border-y border-stone">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal><SectionHeader eyebrow="Trending now" title="Bestsellers & top picks" href="/products?filter=bestseller" linkLabel="See all" tone="text-jewel" /></Reveal>
           <div className={denseGrid}>
             {trending.map((p, i) => (
@@ -245,9 +259,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4"><AdInFeed /></div>
+      <div className="max-w-[1440px] mx-auto px-4"><AdInFeed /></div>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <Reveal><SectionHeader eyebrow="Budget picks" title="Everything under ₹499" href="/products?max=499" linkLabel="See all" tone="text-jewel" /></Reveal>
         <div className={denseGrid}>
           {under499.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
@@ -255,7 +269,7 @@ export default function HomePage() {
       </section>
 
       <section className="bg-jewel-light/50 py-10 sm:py-12 border-y border-stone">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal><SectionHeader eyebrow="Budget picks" title="Great finds under ₹999" href="/products?min=500&max=999" linkLabel="See all" tone="text-jewel" /></Reveal>
           <div className={denseGrid}>
             {under999.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
@@ -264,7 +278,7 @@ export default function HomePage() {
       </section>
 
       <section className="bg-terracotta-light/40 py-10 sm:py-12 border-y border-stone">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal><SectionHeader eyebrow="Limited time" title="Today's best deals" href="/products?filter=deal" linkLabel="All deals" /></Reveal>
           <div className={denseGrid}>
             {topDeals.map((p, i) => (
@@ -275,7 +289,7 @@ export default function HomePage() {
       </section>
 
       {/* Curated edits — real deals, grouped by occasion & budget */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <Reveal><SectionHeader eyebrow="Curated edits" title="Shop by occasion" href="/products" /></Reveal>
         <div className="grid sm:grid-cols-3 gap-4 sm:gap-5">
           {curatedEdits.map((e, i) => (
@@ -298,7 +312,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <Reveal><SectionHeader eyebrow="Beauty" title="Skincare & makeup" href="/category/beauty-skincare" /></Reveal>
         <div className={denseGrid}>
           {beauty.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
@@ -306,7 +320,7 @@ export default function HomePage() {
       </section>
 
       <section className="bg-jewel-light/50 py-10 sm:py-12 border-y border-stone">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal><SectionHeader eyebrow="Fashion" title="Ethnic wear & more" href="/category/fashion-clothing" tone="text-jewel" /></Reveal>
           <div className={denseGrid}>
             {fashion.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
@@ -314,22 +328,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <Reveal><SectionHeader eyebrow="Home & Kitchen" title="Home essentials that last" href="/category/home-decor" /></Reveal>
+      {homeWellness.length > 0 && (
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <Reveal><SectionHeader eyebrow="Home & wellness" title="Home & wellness essentials" href="/products" /></Reveal>
         <div className={denseGrid}>
-          {home.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
+          {homeWellness.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
         </div>
       </section>
-
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <Reveal><SectionHeader eyebrow="Just landed" title="New arrivals" href="/products" linkLabel="See all" tone="text-jewel" /></Reveal>
-        <div className={denseGrid}>
-          {newArrivals.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
-        </div>
-      </section>
+      )}
 
       <section className="bg-ink text-ivory py-10 sm:py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal><SectionHeader eyebrow="Keep exploring" title="More deals you'll love" href="/products" linkLabel={`Shop all ${products.length} deals`} dark /></Reveal>
           <div className={denseGrid}>
             {moreDeals.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
@@ -360,7 +369,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 py-8"><AdBanner /></div>
+      <div className="max-w-[1440px] mx-auto px-4 py-8"><AdBanner /></div>
     </>
   );
 }

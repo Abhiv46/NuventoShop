@@ -10,7 +10,7 @@ const items = [
 export default function TrustBar() {
   return (
     <div className="bg-white border-y border-stone">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-x-8 gap-y-3">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-x-8 gap-y-3">
         {items.map(({ Icon, label }) => (
           <div key={label} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-ink-soft">
             <Icon size={17} className="text-terracotta flex-shrink-0" />

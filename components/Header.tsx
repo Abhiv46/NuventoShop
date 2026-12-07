@@ -38,7 +38,7 @@ export default function Header() {
       <div className="bg-ink text-ivory text-xs py-1.5 text-center tracking-wide">
         Best prices, verified links &nbsp;·&nbsp; Curated, not generated
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
           <Link href="/" className="flex-shrink-0 flex items-center gap-2.5">
             <span className="w-9 h-9 rounded-full bg-terracotta text-ivory font-display font-semibold text-lg flex items-center justify-center">N</span>

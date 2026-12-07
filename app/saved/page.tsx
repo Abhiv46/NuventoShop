@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function SavedPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <p className="eyebrow">Your wishlist</p>
       <h1 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Saved items</h1>
       <p className="text-ink-soft mt-2 mb-6">Your saved deals, on this device only. Prices are checked weekly — tap a deal to see today&apos;s price on the store.</p>

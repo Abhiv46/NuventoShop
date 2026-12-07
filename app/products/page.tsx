@@ -126,7 +126,7 @@ export default function ProductsPage({ searchParams }: { searchParams: { filter?
   const activeBand = priceBands.find((b) => b.min === (searchParams.min ?? '') && b.max === (searchParams.max ?? ''));
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <p className="eyebrow">{edit ? 'Curated edit' : 'All deals'}</p>
       <h1 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">{edit ? edit.title : 'All products'}</h1>
       <p className="text-ink-soft mt-2 mb-6">

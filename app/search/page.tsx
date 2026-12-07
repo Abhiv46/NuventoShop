@@ -15,7 +15,7 @@ export default function SearchPage({ searchParams }: { searchParams: { q?: strin
   const results = q ? searchProducts(q) : [];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <p className="eyebrow">Search</p>
       <h1 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">
         {q ? <>Results for &ldquo;{q}&rdquo;</> : 'Search deals'}
