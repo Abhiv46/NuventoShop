@@ -3,7 +3,7 @@ import ProductImage from './ProductImage';
 import TagBadge from './TagBadge';
 import WishlistButton from './WishlistButton';
 import SocialProof from './SocialProof';
-import { Star, ArrowUpRight } from 'lucide-react';
+import { Star, ArrowUpRight, Truck } from 'lucide-react';
 import type { Product } from '@/lib/data';
 import { sourceLabels } from '@/lib/data';
 
@@ -21,26 +21,30 @@ export default function ProductCard({ product, priority = false }: { product: Pr
   return (
     <article className="product-card bg-white rounded-xl overflow-hidden border border-stone-dark flex flex-col h-full">
       <Link href={`/products/${product.id}`} className="relative block overflow-hidden aspect-square bg-stone">
-        <ProductImage src={product.image} alt={product.name} fill sizes="(max-width:640px) 50vw,(max-width:1024px) 33vw,25vw"
+        <ProductImage src={product.image} alt={product.name} fill sizes="(max-width:640px) 50vw,(max-width:1024px) 33vw,(max-width:1280px) 25vw,20vw"
           className="product-img object-cover" priority={priority} />
         <TagBadge label={badge ? badge.label : `-${product.discount}%`} />
         <WishlistButton productName={product.name} />
       </Link>
       <div className="p-3 flex flex-col flex-1 gap-1.5">
-        <span className="text-[11px] font-semibold text-terracotta uppercase tracking-wide">{product.brand}</span>
+        <span className="text-[11px] font-semibold text-terracotta uppercase tracking-wide line-clamp-1">{product.brand}</span>
         <Link href={`/products/${product.id}`} className="hover:text-terracotta transition-colors">
-          <h3 className="font-medium text-sm line-clamp-2 leading-snug text-ink">{product.name}</h3>
+          <h3 className="font-medium text-sm line-clamp-2 leading-snug text-ink min-h-[2.5rem]">{product.name}</h3>
         </Link>
         <div className="flex items-center gap-1.5">
-          <div className="flex">{[1,2,3,4,5].map((s) => (
-            <Star key={s} size={11} className={s <= Math.round(product.rating) ? 'text-turmeric fill-turmeric' : 'text-stone-dark fill-stone-dark'} />
-          ))}</div>
+          <span className="inline-flex items-center gap-0.5 bg-[#067d3b] text-white text-[11px] font-bold px-1.5 py-0.5 rounded">
+            {product.rating.toFixed(1)} <Star size={9} className="fill-white text-white" />
+          </span>
           <span className="text-xs text-ink-soft">({product.reviews.toLocaleString('en-IN')})</span>
         </div>
-        <div className="flex items-center gap-2 font-mono-price">
+        <div className="flex items-baseline gap-1.5 flex-wrap font-mono-price">
           <span className="text-base font-semibold text-ink">₹{product.price.toLocaleString('en-IN')}</span>
           <span className="text-xs text-ink-soft/60 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>
+          <span className="text-xs font-bold text-[#067d3b]">{product.discount}% off</span>
         </div>
+        {product.price >= 499 && (
+          <span className="inline-flex items-center gap-1 text-[11px] text-ink-soft"><Truck size={12} className="text-jewel" /> Free delivery</span>
+        )}
         <SocialProof productId={product.id} />
         <div className="flex-1" />
         <a href={product.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored"

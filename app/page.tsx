@@ -20,12 +20,19 @@ export const metadata: Metadata = {
 
 const trustStrip = ['Amazon', 'Flipkart', 'Myntra', 'Nykaa', 'Meesho', 'Ajio'];
 
+/* Dense marketplace grid: 2 cols on mobile, 3 on tablet, 4 on laptop, 5 on desktop */
+const denseGrid = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4';
+
 export default function HomePage() {
   const featured = getFeaturedProducts();
-  const beauty   = getProductsByCategory('beauty').slice(0, 4);
-  const fashion  = getProductsByCategory('fashion').slice(0, 4);
-  const topDeals = products.filter((p) => p.badge === 'deal').slice(0, 4);
-  const under499 = getUnderPriceProducts(499).slice(0, 4);
+  const beauty   = getProductsByCategory('beauty').slice(0, 5);
+  const fashion  = getProductsByCategory('fashion').slice(0, 5);
+  const home     = getProductsByCategory('home').slice(0, 5);
+  const jewelry  = getProductsByCategory('jewelry').slice(0, 5);
+  const topDeals = products.filter((p) => p.badge === 'deal').slice(0, 10);
+  const newArrivals = products.filter((p) => p.badge === 'new').slice(0, 5);
+  const under499 = getUnderPriceProducts(499).slice(0, 10);
+  const moreDeals = products.filter((p) => !featured.some((f) => f.id === p.id)).slice(0, 10);
   const maxDiscount = getMaxDiscount();
 
   return (
@@ -38,7 +45,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section className="relative overflow-hidden bg-ivory pt-20 pb-24 sm:pt-24 sm:pb-28 px-4">
+      <section className="relative overflow-hidden bg-ivory pt-12 pb-14 sm:pt-16 sm:pb-16 px-4">
         {/* decorative background shapes */}
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-terracotta-light/60 blur-3xl" />
@@ -46,8 +53,8 @@ export default function HomePage() {
           <div className="absolute bottom-0 right-1/4 w-[260px] h-[260px] rounded-full bg-turmeric-light/60 blur-3xl" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-7 animate-fade-up">
+        <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-6 animate-fade-up">
             <LiveIndicator />
             <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-semibold leading-[1.02] tracking-tight text-ink">
               The good stuff,<br />
@@ -76,7 +83,7 @@ export default function HomePage() {
               <span className="inline-flex items-center gap-1.5"><Clock3 size={16} className="text-jewel" /> Updated weekly</span>
             </div>
 
-            <div className="flex flex-wrap gap-10 pt-7 mt-2 border-t-2 border-stone-dark">
+            <div className="flex flex-wrap gap-10 pt-6 mt-2 border-t-2 border-stone-dark">
               <div>
                 <p className="font-display text-3xl sm:text-4xl font-bold text-jewel-dark">12,400+</p>
                 <p className="text-xs sm:text-sm text-ink-soft mt-1">Happy customers</p>
@@ -111,6 +118,21 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Category circles — Blinkit / Meesho style quick-access row */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2">
+          {categories.map((cat) => (
+            <Link key={cat.id} href={`/category/${cat.slug}`} className="group flex flex-col items-center gap-2 shrink-0 w-[74px] sm:w-[88px]">
+              <span className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-white shadow-md group-hover:border-terracotta group-hover:shadow-lg transition-all">
+                <ProductImage src={cat.image} alt={cat.name} fill className="object-cover" />
+              </span>
+              <span className="text-[11px] sm:text-xs font-semibold text-ink text-center leading-tight">{cat.name.split('&')[0].trim()}</span>
+              <span className="text-[10px] text-ink-soft -mt-1.5">{getCategoryProductCount(cat.id)} items</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <TrustBar />
 
       <div className="marquee-row bg-ink py-4 overflow-hidden border-b border-ivory/10">
@@ -125,15 +147,15 @@ export default function HomePage() {
 
       <div className="max-w-7xl mx-auto px-4 py-2"><AdBanner /></div>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <Reveal className="flex items-end justify-between mb-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <Reveal className="flex items-end justify-between mb-6">
           <div>
             <span className="text-terracotta text-xs font-bold tracking-wider uppercase">Browse</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Shop by category</h2>
           </div>
           <Link href="/products" className="link-underline text-ink-soft text-sm font-semibold hover:text-terracotta flex items-center gap-1">View all <ArrowRight size={15} /></Link>
         </Reveal>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {categories.map((cat, i) => {
             const catDiscount = getCategoryMaxDiscount(cat.id);
             return (
@@ -149,7 +171,7 @@ export default function HomePage() {
                 )}
                 <div className="absolute bottom-4 left-4 text-ivory">
                   <p className="font-bold text-base">{cat.name.split('&')[0].trim()}</p>
-                  <p className="text-xs opacity-80 mt-0.5">{getCategoryProductCount(cat.id) > 0 ? `${getCategoryProductCount(cat.id)}+ items` : 'Coming soon'}</p>
+                  <p className="text-xs opacity-80 mt-0.5">{getCategoryProductCount(cat.id) > 0 ? `${getCategoryProductCount(cat.id)} items` : 'Coming soon'}</p>
                 </div>
               </Link>
             </Reveal>
@@ -157,18 +179,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-jewel-light/50 py-16 border-y border-stone">
+      <section className="bg-jewel-light/50 py-10 sm:py-12 border-y border-stone">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="flex items-end justify-between mb-7">
+          <Reveal className="flex items-end justify-between mb-6">
             <div>
               <span className="text-jewel text-xs font-bold tracking-wider uppercase">Trending now</span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Bestsellers & top picks</h2>
             </div>
             <Link href="/products?filter=bestseller" className="link-underline text-ink-soft text-sm font-medium hover:text-jewel flex items-center gap-1">See all <ArrowRight size={15} /></Link>
           </Reveal>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className={denseGrid}>
             {featured.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 4) * 60}><ProductCard product={p} priority={i<4} /></Reveal>
+              <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} priority={i<5} /></Reveal>
             ))}
           </div>
         </div>
@@ -186,57 +208,119 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <Reveal className="flex items-end justify-between mb-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <Reveal className="flex items-end justify-between mb-6">
           <div>
             <span className="text-jewel text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1"><Percent size={13} /> Budget picks</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Everything under ₹499</h2>
           </div>
           <Link href="/products" className="link-underline text-ink-soft text-sm font-semibold hover:text-jewel flex items-center gap-1">See all <ArrowRight size={15} /></Link>
         </Reveal>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-          {under499.map((p, i) => <Reveal key={p.id} delay={i * 60}><ProductCard product={p} /></Reveal>)}
+        <div className={denseGrid}>
+          {under499.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <Reveal className="flex items-end justify-between mb-7">
-          <div>
-            <span className="text-turmeric text-xs font-bold tracking-wider uppercase">Limited time</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Today's best deals</h2>
-          </div>
-          <Link href="/products?filter=deal" className="link-underline text-ink-soft text-sm font-medium hover:text-terracotta flex items-center gap-1">All deals <ArrowRight size={15} /></Link>
-        </Reveal>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {topDeals.map((p, i) => <Reveal key={p.id} delay={i * 60}><ProductCard product={p} /></Reveal>)}
-        </div>
-      </section>
-
-      <section className="bg-terracotta-light/40 py-16 border-y border-stone">
+      <section className="bg-terracotta-light/40 py-10 sm:py-12 border-y border-stone">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="flex items-end justify-between mb-7">
+          <Reveal className="flex items-end justify-between mb-6">
             <div>
-              <span className="text-terracotta text-xs font-bold tracking-wider uppercase">Beauty</span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Skincare & makeup</h2>
+              <span className="text-terracotta text-xs font-bold tracking-wider uppercase">Limited time</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Today's best deals</h2>
             </div>
-            <Link href="/category/beauty-skincare" className="link-underline text-ink-soft text-sm font-medium hover:text-terracotta flex items-center gap-1">View all <ArrowRight size={15} /></Link>
+            <Link href="/products?filter=deal" className="link-underline text-ink-soft text-sm font-medium hover:text-terracotta flex items-center gap-1">All deals <ArrowRight size={15} /></Link>
           </Reveal>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {beauty.map((p, i) => <Reveal key={p.id} delay={i * 60}><ProductCard product={p} /></Reveal>)}
+          <div className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+            {topDeals.map((p) => (
+              <div key={p.id} className="w-[200px] sm:w-[230px] shrink-0 snap-start">
+                <ProductCard product={p} />
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <Reveal className="flex items-end justify-between mb-7">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <Reveal className="flex items-end justify-between mb-6">
           <div>
-            <span className="text-jewel text-xs font-bold tracking-wider uppercase">Fashion</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Ethnic wear & more</h2>
+            <span className="text-terracotta text-xs font-bold tracking-wider uppercase">Beauty</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Skincare & makeup</h2>
           </div>
-          <Link href="/category/fashion-clothing" className="link-underline text-ink-soft text-sm font-medium hover:text-jewel flex items-center gap-1">View all <ArrowRight size={15} /></Link>
+          <Link href="/category/beauty-skincare" className="link-underline text-ink-soft text-sm font-medium hover:text-terracotta flex items-center gap-1">View all <ArrowRight size={15} /></Link>
         </Reveal>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {fashion.map((p, i) => <Reveal key={p.id} delay={i * 60}><ProductCard product={p} /></Reveal>)}
+        <div className={denseGrid}>
+          {beauty.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
+        </div>
+      </section>
+
+      <section className="bg-jewel-light/50 py-10 sm:py-12 border-y border-stone">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="flex items-end justify-between mb-6">
+            <div>
+              <span className="text-jewel text-xs font-bold tracking-wider uppercase">Fashion</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Ethnic wear & more</h2>
+            </div>
+            <Link href="/category/fashion-clothing" className="link-underline text-ink-soft text-sm font-medium hover:text-jewel flex items-center gap-1">View all <ArrowRight size={15} /></Link>
+          </Reveal>
+          <div className={denseGrid}>
+            {fashion.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <Reveal className="flex items-end justify-between mb-6">
+          <div>
+            <span className="text-turmeric text-xs font-bold tracking-wider uppercase">Home & Kitchen</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Home essentials that last</h2>
+          </div>
+          <Link href="/category/home-decor" className="link-underline text-ink-soft text-sm font-medium hover:text-terracotta flex items-center gap-1">View all <ArrowRight size={15} /></Link>
+        </Reveal>
+        <div className={denseGrid}>
+          {home.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
+        </div>
+      </section>
+
+      <section className="bg-terracotta-light/40 py-10 sm:py-12 border-y border-stone">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="flex items-end justify-between mb-6">
+            <div>
+              <span className="text-terracotta text-xs font-bold tracking-wider uppercase">Jewellery</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Sparkle for every day</h2>
+            </div>
+            <Link href="/category/jewellery-accessories" className="link-underline text-ink-soft text-sm font-medium hover:text-terracotta flex items-center gap-1">View all <ArrowRight size={15} /></Link>
+          </Reveal>
+          <div className={denseGrid}>
+            {jewelry.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <Reveal className="flex items-end justify-between mb-6">
+          <div>
+            <span className="text-jewel text-xs font-bold tracking-wider uppercase">Just landed</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">New arrivals</h2>
+          </div>
+          <Link href="/products" className="link-underline text-ink-soft text-sm font-medium hover:text-jewel flex items-center gap-1">See all <ArrowRight size={15} /></Link>
+        </Reveal>
+        <div className={denseGrid}>
+          {newArrivals.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
+        </div>
+      </section>
+
+      <section className="bg-ink text-ivory py-10 sm:py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="flex items-end justify-between mb-6">
+            <div>
+              <span className="text-turmeric text-xs font-bold tracking-wider uppercase">Keep exploring</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1">More deals you'll love</h2>
+            </div>
+            <Link href="/products" className="link-underline text-ivory/70 text-sm font-medium hover:text-turmeric flex items-center gap-1">Shop all {products.length} deals <ArrowRight size={15} /></Link>
+          </Reveal>
+          <div className={denseGrid}>
+            {moreDeals.map((p, i) => <Reveal key={p.id} delay={(i % 5) * 60}><ProductCard product={p} /></Reveal>)}
+          </div>
         </div>
       </section>
 

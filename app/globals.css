@@ -18,6 +18,10 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #FFF6F2; color: 
 .gradient-text { background: linear-gradient(115deg,#B3164C,#E8A33D); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
 .rose-gradient { background: linear-gradient(135deg,#B3164C,#7E0E37); }
 
+/* Hide scrollbars on horizontal scroll rows (category circles, deal rails) */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 /* Signature: hand-stamped block-print style border */
 .stamp-border { position: relative; }
 .stamp-border::before {
