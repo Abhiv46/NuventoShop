@@ -1,8 +1,8 @@
-import { ShieldCheck, Truck, RotateCcw, BadgeCheck } from 'lucide-react';
+import { ShieldCheck, Search, RotateCcw, BadgeCheck } from 'lucide-react';
 
 const items = [
   { Icon: ShieldCheck, label: 'Secure checkout via trusted retailers' },
-  { Icon: Truck, label: 'Free shipping over ₹499' },
+  { Icon: Search, label: 'Price-checked every week' },
   { Icon: RotateCcw, label: 'Easy returns on all partner sites' },
   { Icon: BadgeCheck, label: 'Real photos, real prices' },
 ];

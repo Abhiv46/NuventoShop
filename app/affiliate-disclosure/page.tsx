@@ -1,17 +1,42 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import StaticPage from '@/components/StaticPage';
+
 export const metadata: Metadata = { title: 'Affiliate Disclosure', description: 'NuventoShop affiliate disclosure and commission policy.' };
 
 export default function AffiliateDisclosurePage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-14">
-      <h1 className="text-3xl font-bold mb-6">Affiliate Disclosure</h1>
-      <div className="space-y-4 text-gray-600 leading-relaxed text-sm">
-        <p>NuventoShop participates in affiliate marketing programs, including the Amazon Associates Program, Myntra Affiliate Program, Nykaa Affiliate Network, Meesho Affiliate Program, and others.</p>
-        <p>This means that when you click on certain links on our website and make a purchase, we may earn a commission — at no additional cost to you. The price you pay remains exactly the same whether you use our link or not.</p>
-        <p>We only recommend products we genuinely believe offer good value to our readers. Our opinions and recommendations are never influenced by affiliate commissions.</p>
-        <p>All affiliate links on this site are marked appropriately, and any sponsored content will be clearly disclosed.</p>
-        <p>If you have any questions about our affiliate relationships, please feel free to <a href="/contact" className="text-rose-DEFAULT underline">contact us</a>.</p>
-      </div>
-    </div>
+    <StaticPage
+      eyebrow="Legal"
+      title="Affiliate Disclosure"
+      intro="NuventoShop is an affiliate website. This page explains, in plain language, how that works and what it means for you."
+    >
+      <h2>How we earn</h2>
+      <p>
+        Our product links go through an affiliate network (EarnKaro) that works with Amazon,
+        Flipkart, Myntra and Nykaa. When you click a link on NuventoShop and buy something on the
+        retailer&apos;s site, we may earn a commission — at no extra cost to you. The price you pay
+        is exactly the same whether you use our link or go to the store directly.
+      </p>
+
+      <h2>What we recommend</h2>
+      <p>
+        We only list products we genuinely believe offer good value. Our picks are never influenced
+        by the commission — a product gets listed because the deal is good, not because it pays more.
+      </p>
+
+      <h2>What we don&apos;t do</h2>
+      <ul>
+        <li>We don&apos;t sell anything ourselves, and we never take your payment details.</li>
+        <li>We don&apos;t inflate prices or hide the MRP — the price, MRP and discount shown are the ones we found on the retailer&apos;s site.</li>
+        <li>We don&apos;t mark anything as sponsored unless it actually is. Sponsored content, if any, will always be clearly labelled.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <p>
+        If you have any questions about our affiliate relationships, please reach us through our{' '}
+        <Link href="/contact">contact page</Link>.
+      </p>
+    </StaticPage>
   );
 }

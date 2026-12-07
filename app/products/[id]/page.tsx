@@ -2,11 +2,14 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProductImage from '@/components/ProductImage';
 import Link from 'next/link';
-import { Star, Shield, Truck, RotateCcw, ArrowUpRight, ChevronRight } from 'lucide-react';
-import { getProductById, getRelatedProducts, sourceLabels, products } from '@/lib/data';
+import { Star, Shield, Truck, RotateCcw, ArrowUpRight, ChevronRight, Check, Banknote, Gift } from 'lucide-react';
+import { getProductById, getRelatedProducts, sourceLabels, products, categories } from '@/lib/data';
+import { getMerchantPolicy } from '@/lib/merchant-policies';
 import ProductCard from '@/components/ProductCard';
+import { PRICE_CHECKED_LABEL } from '@/components/ProductCard';
 import TagBadge from '@/components/TagBadge';
-import SocialProof from '@/components/SocialProof';
+import SectionHeader from '@/components/SectionHeader';
+import RecordView from '@/components/RecordView';
 import WishlistButton from '@/components/WishlistButton';
 import Reveal from '@/components/Reveal';
 import { AdSidebar, AdInFeed } from '@/components/AdSense';
@@ -44,6 +47,43 @@ export default function ProductDetailPage({ params }: Props) {
   const related = getRelatedProducts(product);
   const src = sourceLabels[product.affiliateSource] ?? { label: 'Buy Now', color: '#B3164C' };
   const savings = product.originalPrice - product.price;
+  const category = categories.find((c) => c.id === product.category);
+  const policy = getMerchantPolicy(product.affiliateSource);
+
+  /* "Complete the look" — from NuventoShop's own catalogue only.
+     Fashion pairs with bags/footwear in a similar price band; beauty is
+     routine-ordered (cleanse → treat → protect → makeup). Never a claim
+     about merchant co-purchase data, never a bundle price (no cart). */
+  const COMPLEMENTARY: Record<string, string[]> = {
+    fashion: ['bags', 'footwear'],
+    bags: ['fashion', 'footwear'],
+    footwear: ['fashion', 'bags'],
+    jewelry: ['fashion', 'bags'],
+  };
+  const routineRank = (name: string) => {
+    const n = name.toLowerCase();
+    if (n.includes('wash') || n.includes('cleans')) return 0;
+    if (n.includes('serum')) return 1;
+    if (n.includes('sunscreen') || n.includes('moistur')) return 2;
+    if (n.includes('foundation')) return 3;
+    if (n.includes('kajal') || n.includes('lipstick') || n.includes('lip ')) return 4;
+    return 5;
+  };
+  const completeLook = (() => {
+    if (product.category === 'beauty') {
+      return products
+        .filter((x) => x.category === 'beauty' && x.id !== product.id)
+        .sort((a, b) => routineRank(a.name) - routineRank(b.name) || a.price - b.price)
+        .slice(0, 4);
+    }
+    const comps = COMPLEMENTARY[product.category] ?? [];
+    if (comps.length === 0) return [];
+    return products
+      .filter((x) => comps.includes(x.category) && x.price >= product.price * 0.5 && x.price <= product.price * 2)
+      .sort((a, b) => b.discount - a.discount)
+      .slice(0, 4);
+  })();
+  const completeTitle = product.category === 'beauty' ? 'Complete your routine' : 'Complete the look';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -69,28 +109,35 @@ export default function ProductDetailPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <RecordView productId={product.id} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <nav className="flex items-center gap-2 text-sm text-ink-soft mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-terracotta">Home</Link>
+          <Link href="/" className="hover:text-terracotta transition-colors duration-200">Home</Link>
           <ChevronRight size={14} />
-          <Link href="/products" className="hover:text-terracotta">Products</Link>
+          <Link href="/products" className="hover:text-terracotta transition-colors duration-200">Products</Link>
           <ChevronRight size={14} />
+          {category && (
+            <>
+              <Link href={`/category/${category.slug}`} className="hover:text-terracotta transition-colors duration-200 hidden sm:inline">{category.name}</Link>
+              <ChevronRight size={14} className="hidden sm:inline" />
+            </>
+          )}
           <span className="text-ink font-medium line-clamp-1">{product.name}</span>
         </nav>
 
         <div className="grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-1 animate-fade-up">
-            <div className="relative rounded-xl overflow-hidden bg-stone aspect-square border border-stone-dark">
+            <div className="relative rounded-2xl overflow-hidden bg-white aspect-square border border-stone-dark shadow-[0_12px_32px_-12px_rgba(43,20,32,0.18)]">
               <ProductImage
                 src={product.image}
                 alt={product.name}
                 fill
-                className="object-cover"
+                className="object-contain p-6"
                 priority
               />
               <TagBadge label={product.badge ? badgeLabel[product.badge] : `-${product.discount}%`} />
-              <WishlistButton productName={product.name} />
+              <WishlistButton productId={product.id} productName={product.name} />
             </div>
 
             <div className="mt-4 hidden lg:block">
@@ -104,23 +151,30 @@ export default function ProductDetailPage({ params }: Props) {
               <h1 className="font-display text-2xl font-semibold text-ink mt-1 leading-snug">{product.name}</h1>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1 bg-turmeric-light border border-turmeric/40 px-3 py-1 rounded-full">
                 <Star size={14} className="text-turmeric fill-turmeric" />
                 <span className="text-sm font-semibold text-ink">{product.rating}</span>
               </div>
-              <span className="text-sm text-ink-soft">{product.reviews.toLocaleString('en-IN')} reviews</span>
+              <span className="text-sm text-ink-soft">{product.reviews.toLocaleString('en-IN')} ratings on {policy.label}</span>
+              <a href={product.affiliateUrl} target="_blank" rel="noopener noreferrer sponsored"
+                className="text-sm font-medium text-terracotta hover:underline underline-offset-2 transition-colors duration-200">
+                See reviews on {policy.label} ↗
+              </a>
             </div>
 
-            <div className="bg-stone/60 rounded-xl p-4 space-y-1 border border-stone-dark">
+            <div className="bg-white rounded-2xl p-5 space-y-1.5 border border-stone-dark shadow-sm">
               <div className="flex items-baseline gap-3 font-mono-price">
                 <span className="text-3xl font-semibold text-ink">₹{product.price.toLocaleString('en-IN')}</span>
                 <span className="text-ink-soft/60 line-through text-lg">₹{product.originalPrice.toLocaleString('en-IN')}</span>
+                <span className="text-sm font-bold text-[#067d3b]">{product.discount}% off</span>
               </div>
               <p className="text-jewel font-medium text-sm">
                 You save ₹{savings.toLocaleString('en-IN')} ({product.discount}% off)
               </p>
-              <SocialProof productId={product.id} />
+              <p className="text-[11px] text-ink-soft/70">
+                {PRICE_CHECKED_LABEL} · verify the price on {policy.label} before buying
+              </p>
             </div>
 
             <div>
@@ -130,10 +184,10 @@ export default function ProductDetailPage({ params }: Props) {
 
             <div>
               <h2 className="font-medium text-ink mb-2">Key features</h2>
-              <ul className="space-y-1.5">
+              <ul className="space-y-2">
                 {product.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-ink-soft">
-                    <span className="text-jewel mt-0.5 flex-shrink-0">✓</span>
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                    <Check size={15} className="text-jewel mt-0.5 flex-shrink-0" />
                     {f}
                   </li>
                 ))}
@@ -154,7 +208,7 @@ export default function ProductDetailPage({ params }: Props) {
           </div>
 
           <div className="lg:col-span-1 space-y-4 animate-fade-up" style={{ animationDelay: '.2s', animationFillMode: 'backwards' }}>
-            <div className="bg-white rounded-xl border border-stone-dark p-6 sticky top-24 space-y-5">
+            <div className="bg-white rounded-2xl border border-stone-dark p-6 sticky top-24 space-y-5 shadow-[0_12px_32px_-12px_rgba(43,20,32,0.18)]">
               <div className="text-center">
                 <p className="text-ink-soft text-sm mb-1">Available on</p>
                 <span className="text-xl font-display font-semibold" style={{ color: src.color }}>{src.label}</span>
@@ -181,17 +235,23 @@ export default function ProductDetailPage({ params }: Props) {
                 Clicking takes you to {src.label} — secure checkout
               </p>
 
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-stone">
+              <div className="space-y-2.5 pt-3 border-t border-stone">
                 {[
-                  { Icon: Shield, label: 'Secure' },
-                  { Icon: Truck,  label: 'Fast Ship' },
-                  { Icon: RotateCcw, label: 'Easy Return' },
+                  { Icon: RotateCcw, label: policy.returns },
+                  { Icon: Shield, label: policy.genuine },
+                  ...(policy.cod ? [{ Icon: Banknote, label: 'COD available' }] : []),
+                  { Icon: Truck, label: policy.freeDelivery },
+                  ...(policy.gift ? [{ Icon: Gift, label: policy.gift }] : []),
                 ].map(({ Icon, label }) => (
-                  <div key={label} className="flex flex-col items-center gap-1 text-xs text-ink-soft">
-                    <Icon size={18} className="text-terracotta" />
+                  <div key={label} className="flex items-center gap-2.5 text-sm text-ink-soft">
+                    <Icon size={16} className="text-terracotta flex-shrink-0" />
                     {label}
+                    <span className="text-xs text-ink-soft/60">— on {policy.label}</span>
                   </div>
                 ))}
+                <p className="text-[11px] text-ink-soft/70 leading-relaxed pt-1">
+                  Delivery, returns and payment are handled by {policy.label} — NuventoShop only links you there.
+                </p>
               </div>
 
               <p className="text-xs text-ink-soft/70 text-center leading-relaxed bg-stone/50 rounded-lg p-2">
@@ -202,9 +262,21 @@ export default function ProductDetailPage({ params }: Props) {
           </div>
         </div>
 
+        {completeLook.length > 0 && (
+          <section className="mt-14">
+            <SectionHeader eyebrow="Pairs well with" title={completeTitle} />
+            <p className="-mt-3 mb-6 text-sm text-ink-soft">Picked from our own catalogue — same style, similar price. No bundle, no extra charge.</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+              {completeLook.map((p, i) => (
+                <Reveal key={p.id} delay={i * 60}><ProductCard product={p} /></Reveal>
+              ))}
+            </div>
+          </section>
+        )}
+
         {related.length > 0 && (
           <section className="mt-14">
-            <h2 className="font-display text-2xl font-semibold text-ink mb-6">You may also like</h2>
+            <SectionHeader eyebrow="More from this category" title="Similar products" />
             <AdInFeed className="mb-6" />
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {related.map((p, i) => (

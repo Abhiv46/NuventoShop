@@ -1,15 +1,28 @@
 'use client';
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Search, Menu, X, ShoppingBag, ChevronDown } from 'lucide-react';
+import { Search, Menu, X, ShoppingBag, ChevronDown, Heart } from 'lucide-react';
 import { categories } from '@/lib/data';
+import { getWishlist } from '@/lib/wishlist';
 
 export default function Header() {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [q, setQ] = useState('');
   const [catOpen, setCatOpen] = useState(false);
+  const [savedCount, setSavedCount] = useState(0);
+
+  useEffect(() => {
+    const refresh = () => setSavedCount(getWishlist().length);
+    refresh();
+    window.addEventListener('nuvento-wishlist', refresh);
+    window.addEventListener('storage', refresh);
+    return () => {
+      window.removeEventListener('nuvento-wishlist', refresh);
+      window.removeEventListener('storage', refresh);
+    };
+  }, []);
 
   const handleSearch = useCallback((e: React.FormEvent) => {
     e.preventDefault();
@@ -19,7 +32,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-ivory/95 backdrop-blur-sm border-b border-stone">
       <div className="bg-ink text-ivory text-xs py-1.5 text-center tracking-wide">
-        Free shipping ₹499+  ·  Secure affiliate links  ·  Curated, not generated
+        Best prices, verified links &nbsp;·&nbsp; Curated, not generated
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
@@ -42,7 +55,15 @@ export default function Header() {
             </div>
           </form>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link href="/saved" className="relative hidden sm:flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-full hover:bg-jewel-light hover:text-jewel text-ink-soft transition-colors duration-200" aria-label={`Saved items (${savedCount})`}>
+              <Heart size={16} className={savedCount > 0 ? 'text-terracotta fill-terracotta' : ''} /> Saved
+              {savedCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-terracotta text-ivory text-[10px] font-bold flex items-center justify-center">
+                  {savedCount}
+                </span>
+              )}
+            </Link>
             <Link href="/products" className="btn-press hidden sm:flex items-center gap-1.5 text-sm font-medium bg-terracotta text-ivory px-4 py-2 rounded-full hover:bg-terracotta-dark transition-colors">
               <ShoppingBag size={16} /> Shop All
             </Link>
@@ -55,7 +76,7 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-1 py-2 border-t border-stone overflow-x-auto">
           <div className="relative">
             <button onMouseEnter={() => setCatOpen(true)} onMouseLeave={() => setCatOpen(false)}
-              className="flex items-center gap-1 text-sm font-medium px-3 py-1.5 rounded-full hover:bg-jewel-light hover:text-jewel whitespace-nowrap">
+              className="flex items-center gap-1 text-sm font-medium px-3 py-1.5 rounded-full hover:bg-jewel-light hover:text-jewel whitespace-nowrap transition-colors duration-200">
               All Categories <ChevronDown size={14} />
             </button>
             {catOpen && (
@@ -73,7 +94,7 @@ export default function Header() {
           </div>
           {categories.slice(0, 6).map((cat) => (
             <Link key={cat.id} href={`/category/${cat.slug}`}
-              className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full hover:bg-jewel-light hover:text-jewel whitespace-nowrap text-ink-soft">
+              className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full hover:bg-jewel-light hover:text-jewel whitespace-nowrap text-ink-soft transition-colors duration-200">
               <span>{cat.emoji}</span><span>{cat.name.split('&')[0].trim()}</span>
             </Link>
           ))}

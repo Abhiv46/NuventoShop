@@ -1,29 +1,24 @@
-'use client';
-import { useState } from 'react';
 import Link from 'next/link';
+import { ShieldCheck, Search, Clock3, ArrowRight } from 'lucide-react';
 import { categories } from '@/lib/data';
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const [subscribed, setSubscribed] = useState(false);
 
   return (
     <footer className="bg-ink text-ivory mt-16">
       <div className="border-b border-ivory/10 py-10">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h3 className="font-display text-2xl font-semibold mb-2">Get the best deals first</h3>
-          <p className="text-ivory/60 mb-6 text-sm">One email a week. Only deals worth your time.</p>
-          {subscribed ? (
-            <p className="text-turmeric font-medium">You're in — thanks for subscribing.</p>
-          ) : (
-            <form onSubmit={(e) => { e.preventDefault(); setSubscribed(true); }} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input type="email" required placeholder="Enter your email" aria-label="Email"
-                className="flex-1 px-4 py-3 rounded-full text-ink text-sm outline-none bg-ivory" />
-              <button type="submit" className="btn-press bg-terracotta text-ivory font-medium px-6 py-3 rounded-full hover:bg-terracotta-dark transition-colors">
-                Subscribe
-              </button>
-            </form>
-          )}
+          <h3 className="font-display text-2xl sm:text-3xl font-semibold mb-2">The best deals, already found</h3>
+          <p className="text-ivory/60 mb-6 text-sm">Hand-picked products from Amazon, Flipkart, Myntra &amp; Nykaa — checked every week.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-ivory/75 mb-7">
+            <span className="inline-flex items-center gap-1.5"><ShieldCheck size={15} className="text-turmeric" /> Verified links</span>
+            <span className="inline-flex items-center gap-1.5"><Search size={15} className="text-turmeric" /> Price-checked</span>
+            <span className="inline-flex items-center gap-1.5"><Clock3 size={15} className="text-turmeric" /> Updated weekly</span>
+          </div>
+          <Link href="/products" className="btn btn-primary">
+            Browse all deals <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
 
@@ -35,7 +30,7 @@ export default function Footer() {
               <div><span className="text-lg font-display font-semibold">Nuvento<span className="text-terracotta">Shop</span></span></div>
             </div>
             <p className="text-ivory/55 text-sm leading-relaxed mb-4">
-              India's shopping destination for women. Curated deals from Amazon, Flipkart, Myntra & Nykaa.
+              Curated deals for women in India, from Amazon, Flipkart, Myntra &amp; Nykaa.
             </p>
           </div>
 
@@ -44,7 +39,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {categories.map((cat) => (
                 <li key={cat.id}>
-                  <Link href={`/category/${cat.slug}`} className="text-ivory/55 hover:text-turmeric text-sm flex items-center gap-2 transition-colors">
+                  <Link href={`/category/${cat.slug}`} className="text-ivory/55 hover:text-turmeric text-sm flex items-center gap-2 transition-colors duration-200">
                     <span>{cat.emoji}</span> {cat.name}
                   </Link>
                 </li>
@@ -58,7 +53,7 @@ export default function Footer() {
               {[{l:'All Products',h:'/products'},{l:'Best Sellers',h:'/products?filter=bestseller'},
                 {l:'New Arrivals',h:'/products?filter=new'},{l:"Today's Deals",h:'/products?filter=deal'},
                 {l:'About Us',h:'/about'}].map(({l,h}) => (
-                <li key={l}><Link href={h} className="text-ivory/55 hover:text-turmeric text-sm transition-colors">{l}</Link></li>
+                <li key={l}><Link href={h} className="text-ivory/55 hover:text-turmeric text-sm transition-colors duration-200">{l}</Link></li>
               ))}
             </ul>
           </div>
@@ -68,7 +63,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {[{l:'Affiliate Disclosure',h:'/affiliate-disclosure'},{l:'Privacy Policy',h:'/privacy-policy'},
                 {l:'Terms of Service',h:'/terms'},{l:'Contact Us',h:'/contact'}].map(({l,h}) => (
-                <li key={l}><Link href={h} className="text-ivory/55 hover:text-turmeric text-sm transition-colors">{l}</Link></li>
+                <li key={l}><Link href={h} className="text-ivory/55 hover:text-turmeric text-sm transition-colors duration-200">{l}</Link></li>
               ))}
             </ul>
             <div className="mt-6 p-3 bg-ivory/5 border border-ivory/10 rounded-lg text-xs text-ivory/55 leading-relaxed">

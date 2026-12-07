@@ -1,6 +1,10 @@
 'use client';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+/**
+ * Soft scroll reveal — subtle and fast (280ms, 12px rise).
+ * Transform + opacity only, so no layout shift.
+ */
 export default function Reveal({
   children,
   delay = 0,
@@ -51,8 +55,8 @@ export default function Reveal({
       className={className}
       style={{
         opacity: mounted ? (visible ? 1 : 0) : 1,
-        transform: mounted ? (visible ? 'translateY(0)' : 'translateY(20px)') : 'none',
-        transition: mounted ? `opacity .65s cubic-bezier(.2,.8,.2,1) ${delay}ms, transform .65s cubic-bezier(.2,.8,.2,1) ${delay}ms` : 'none',
+        transform: mounted ? (visible ? 'translateY(0)' : 'translateY(12px)') : 'none',
+        transition: mounted ? `opacity .28s cubic-bezier(.2,.8,.2,1) ${delay}ms, transform .28s cubic-bezier(.2,.8,.2,1) ${delay}ms` : 'none',
       }}
     >
       {children}

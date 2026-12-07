@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     default: 'NuventoShop – Best Deals for Women in India | Beauty, Fashion & More',
     template: '%s | NuventoShop',
   },
-  description: "NuventoShop – India's favourite shopping destination for women. Best deals on beauty, skincare, fashion, jewellery, home decor & more from Amazon, Flipkart, Myntra & Nykaa.",
+  description: "NuventoShop – curated deals for women in India. Best prices on beauty, skincare, fashion, jewellery, home decor & more from Amazon, Flipkart, Myntra & Nykaa.",
   keywords: ['women shopping india','best deals for women','beauty products india','kurta online','jewellery online','myntra deals','nykaa offers','fashion india','skincare india'],
   openGraph: {
     type: 'website', locale: 'en_IN', url: SITE_URL, siteName: 'NuventoShop',
