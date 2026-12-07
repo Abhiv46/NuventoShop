@@ -199,7 +199,7 @@ export const products: Product[] = [
     price:1399, originalPrice:2999, discount:53, rating:4.5, reviews:4320,
     image:'https://assets.myntassets.com/assets/images/2025/NOVEMBER/8/cLdmpFig_7282c73acb834dfcbf27512fff2340b4.jpg',
     category:'bags', tags:['handbag','satchel','caprese','floral','women'],
-    description:'Caprese Alaya Floral Satchel — a floral synthetic-leather, multi-compartment oversized structured satchel in stock on Myntra. Pretty, organised and roomy enough for daily carry.',
+    description:'Caprese Alaya Floral Satchel — a floral synthetic-leather, multi-compartment oversized structured satchel. Pretty, organised and roomy enough for daily carry.',
     features:['Floral synthetic leather finish','Multi-compartment organised interior','Oversized structured satchel','Detachable shoulder strap','1 year manufacturer warranty'],
     affiliateUrl:'https://myntr.it/UVgapGL', affiliateSource:'myntra', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
