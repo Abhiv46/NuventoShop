@@ -93,7 +93,6 @@ export const products: Product[] = [
     features:['Festive quality fabric','Beautiful block print design','Flowy flared anarkali silhouette','Includes matching dupatta','Available sizes XS-3XL'],
     affiliateUrl:'https://www.myntra.com/REPLACE_WITH_YOUR_LINK', affiliateSource:'myntra', badge:'bestseller', inStock:true,
   },
-];
   {
     id:'p009', name:"Meesho Floral Print Wrap Dress Summer Collection", brand:'Meesho',
     price:449, originalPrice:899, discount:50, rating:4.1, reviews:8920,
