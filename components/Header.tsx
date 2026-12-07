@@ -3,8 +3,12 @@ import { useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, Menu, X, ShoppingBag, ChevronDown, Heart } from 'lucide-react';
-import { categories } from '@/lib/data';
+import { getVisibleCategories } from '@/lib/data';
 import { getWishlist } from '@/lib/wishlist';
+
+/* Only categories with products are shown anywhere in the header — an empty
+   category (e.g. jewellery until its products land) never gets a nav link. */
+const visibleCategories = getVisibleCategories();
 
 export default function Header() {
   const router = useRouter();
@@ -83,7 +87,7 @@ export default function Header() {
               <div onMouseEnter={() => setCatOpen(true)} onMouseLeave={() => setCatOpen(false)}
                 className="absolute top-full left-0 bg-white rounded-xl shadow-xl border border-stone p-3 min-w-[220px] z-50 origin-top-left"
                 style={{ animation: 'fadeUp .2s cubic-bezier(.2,.8,.2,1)' }}>
-                {categories.map((cat) => (
+                {visibleCategories.map((cat) => (
                   <Link key={cat.id} href={`/category/${cat.slug}`}
                     className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-jewel-light hover:text-jewel text-sm">
                     <span className="text-lg">{cat.emoji}</span><span>{cat.name}</span>
@@ -92,7 +96,7 @@ export default function Header() {
               </div>
             )}
           </div>
-          {categories.slice(0, 6).map((cat) => (
+          {visibleCategories.slice(0, 6).map((cat) => (
             <Link key={cat.id} href={`/category/${cat.slug}`}
               className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full hover:bg-jewel-light hover:text-jewel whitespace-nowrap text-ink-soft transition-colors duration-200">
               <span>{cat.emoji}</span><span>{cat.name.split('&')[0].trim()}</span>
@@ -109,7 +113,7 @@ export default function Header() {
             <button type="submit" className="bg-ink px-4 text-ivory"><Search size={16} /></button>
           </form>
           <div className="grid grid-cols-2 gap-2">
-            {categories.map((cat) => (
+            {visibleCategories.map((cat) => (
               <Link key={cat.id} href={`/category/${cat.slug}`} onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg bg-jewel-light text-sm font-medium hover:bg-jewel hover:text-ivory transition-colors">
                 <span>{cat.emoji}</span><span className="line-clamp-1">{cat.name.split('&')[0].trim()}</span>

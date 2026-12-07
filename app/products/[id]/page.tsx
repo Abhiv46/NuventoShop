@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import ProductImage from '@/components/ProductImage';
 import Link from 'next/link';
 import { Star, Shield, Truck, RotateCcw, ArrowUpRight, ChevronRight, Check, Banknote, Gift } from 'lucide-react';
-import { getProductById, getRelatedProducts, sourceLabels, products, categories } from '@/lib/data';
+import { getProductById, getRelatedProducts, sourceLabels, products, categories, type Product } from '@/lib/data';
 import { getMerchantPolicy } from '@/lib/merchant-policies';
 import ProductCard from '@/components/ProductCard';
 import { PRICE_CHECKED_LABEL } from '@/components/ProductCard';
@@ -51,15 +51,18 @@ export default function ProductDetailPage({ params }: Props) {
   const policy = getMerchantPolicy(product.affiliateSource);
 
   /* "Complete the look" — from NuventoShop's own catalogue only.
-     Fashion pairs with bags/footwear in a similar price band; beauty is
+     Fashion outfits pair ONLY with genuinely matching accessories: a kurta
+     set goes with heels/sandals or a sling/satchel/clutch — never with a
+     backpack, luggage, running shoes or other utility gear. A backpack is
+     utility, not an outfit piece, so it gets no rail at all. Beauty is
      routine-ordered (cleanse → treat → protect → makeup). Never a claim
-     about merchant co-purchase data, never a bundle price (no cart). */
-  const COMPLEMENTARY: Record<string, string[]> = {
-    fashion: ['bags', 'footwear'],
-    bags: ['fashion', 'footwear'],
-    footwear: ['fashion', 'bags'],
-    jewelry: ['fashion', 'bags'],
-  };
+     about merchant co-purchase data, never a bundle price (no cart). If no
+     good match exists, the rail is hidden entirely. */
+  const LUGGAGE_TAGS = ['backpack', 'travel', 'laptop', 'running', 'sports', 'sneakers'];
+  const OUTFIT_ACCESSORY_TAGS = ['heels', 'sandals', 'sling', 'clutch', 'satchel', 'handbag'];
+  /* Substring match: tags read 'sling bag' / 'block heels', not bare 'sling' / 'heels'. */
+  const isLuggage = (x: Product) => x.tags.some((t) => LUGGAGE_TAGS.some((k) => t.includes(k)));
+  const isOutfitAccessory = (x: Product) => x.tags.some((t) => OUTFIT_ACCESSORY_TAGS.some((k) => t.includes(k)));
   const routineRank = (name: string) => {
     const n = name.toLowerCase();
     if (n.includes('wash') || n.includes('cleans')) return 0;
@@ -76,12 +79,28 @@ export default function ProductDetailPage({ params }: Props) {
         .sort((a, b) => routineRank(a.name) - routineRank(b.name) || a.price - b.price)
         .slice(0, 4);
     }
-    const comps = COMPLEMENTARY[product.category] ?? [];
-    if (comps.length === 0) return [];
-    return products
-      .filter((x) => comps.includes(x.category) && x.price >= product.price * 0.5 && x.price <= product.price * 2)
-      .sort((a, b) => b.discount - a.discount)
-      .slice(0, 4);
+    if (isLuggage(product)) return [];
+    const inBand = (x: Product) => x.price >= product.price * 0.5 && x.price <= product.price * 2;
+    const byDiscount = (a: Product, b: Product) => b.discount - a.discount;
+    if (product.category === 'fashion') {
+      return products
+        .filter((x) => (x.category === 'bags' || x.category === 'footwear') && isOutfitAccessory(x) && !isLuggage(x) && inBand(x))
+        .sort(byDiscount)
+        .slice(0, 4);
+    }
+    if (product.category === 'bags') {
+      return products
+        .filter((x) => (x.category === 'fashion' || (x.category === 'footwear' && isOutfitAccessory(x))) && inBand(x))
+        .sort(byDiscount)
+        .slice(0, 4);
+    }
+    if (product.category === 'footwear') {
+      return products
+        .filter((x) => (x.category === 'fashion' || (x.category === 'bags' && isOutfitAccessory(x) && !isLuggage(x))) && inBand(x))
+        .sort(byDiscount)
+        .slice(0, 4);
+    }
+    return [];
   })();
   const completeTitle = product.category === 'beauty' ? 'Complete your routine' : 'Complete the look';
 
@@ -136,7 +155,9 @@ export default function ProductDetailPage({ params }: Props) {
                 className="object-contain p-6"
                 priority
               />
-              <TagBadge label={product.badge ? badgeLabel[product.badge] : `-${product.discount}%`} />
+              {(product.badge || product.discount > 0) && (
+                <TagBadge label={product.badge ? badgeLabel[product.badge] : `-${product.discount}%`} />
+              )}
               <WishlistButton productId={product.id} productName={product.name} />
             </div>
 
@@ -166,12 +187,18 @@ export default function ProductDetailPage({ params }: Props) {
             <div className="bg-white rounded-2xl p-5 space-y-1.5 border border-stone-dark shadow-sm">
               <div className="flex items-baseline gap-3 font-mono-price">
                 <span className="text-3xl font-semibold text-ink">₹{product.price.toLocaleString('en-IN')}</span>
-                <span className="text-ink-soft/60 line-through text-lg">₹{product.originalPrice.toLocaleString('en-IN')}</span>
-                <span className="text-sm font-bold text-[#067d3b]">{product.discount}% off</span>
+                {product.discount > 0 && savings > 0 && (
+                  <>
+                    <span className="text-ink-soft/60 line-through text-lg">₹{product.originalPrice.toLocaleString('en-IN')}</span>
+                    <span className="text-sm font-bold text-[#067d3b]">{product.discount}% off</span>
+                  </>
+                )}
               </div>
-              <p className="text-jewel font-medium text-sm">
-                You save ₹{savings.toLocaleString('en-IN')} ({product.discount}% off)
-              </p>
+              {savings > 0 && (
+                <p className="text-jewel font-medium text-sm">
+                  You save ₹{savings.toLocaleString('en-IN')} ({product.discount}% off)
+                </p>
+              )}
               <p className="text-[11px] text-ink-soft/70">
                 {PRICE_CHECKED_LABEL} · verify the price on {policy.label} before buying
               </p>
@@ -216,7 +243,9 @@ export default function ProductDetailPage({ params }: Props) {
 
               <div className="space-y-2 text-sm font-mono-price">
                 <div className="flex justify-between"><span className="text-ink-soft font-sans">Price</span><span className="font-semibold text-ink">₹{product.price.toLocaleString('en-IN')}</span></div>
-                <div className="flex justify-between"><span className="text-ink-soft font-sans">You save</span><span className="text-jewel font-semibold">₹{savings.toLocaleString('en-IN')}</span></div>
+                {savings > 0 && (
+                  <div className="flex justify-between"><span className="text-ink-soft font-sans">You save</span><span className="text-jewel font-semibold">₹{savings.toLocaleString('en-IN')}</span></div>
+                )}
                 <div className="flex justify-between"><span className="text-ink-soft font-sans">Stock</span><span className={product.inStock ? 'text-jewel font-semibold font-sans' : 'text-terracotta font-sans'}>{product.inStock ? 'In Stock' : 'Out of Stock'}</span></div>
               </div>
 
@@ -291,7 +320,9 @@ export default function ProductDetailPage({ params }: Props) {
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-stone-dark px-4 py-3 flex items-center gap-3 shadow-[0_-4px_16px_rgba(28,20,16,0.08)]">
         <div className="flex-1 min-w-0">
           <p className="font-mono-price font-semibold text-ink text-lg leading-none">₹{product.price.toLocaleString('en-IN')}</p>
-          <p className="text-xs text-jewel font-medium mt-0.5">Save ₹{savings.toLocaleString('en-IN')}</p>
+          {savings > 0 && (
+            <p className="text-xs text-jewel font-medium mt-0.5">Save ₹{savings.toLocaleString('en-IN')}</p>
+          )}
         </div>
         <a
           href={product.affiliateUrl}

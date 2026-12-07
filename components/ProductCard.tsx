@@ -22,10 +22,15 @@ export default function ProductCard({ product, priority = false }: { product: Pr
   const badge = product.badge ? badgeConfig[product.badge] : null;
   const policy = getMerchantPolicy(product.affiliateSource);
   const savings = product.originalPrice - product.price;
+  const hasDiscount = product.discount > 0 && savings > 0;
+  /* Fashion model shots get a taller 4:5 frame so the full model shows;
+     pack shots stay square with generous padding. object-contain everywhere —
+     never crop a product or a model's head/feet. */
+  const tallFrame = product.category === 'fashion';
 
   return (
     <article className="product-card bg-white rounded-2xl overflow-hidden border border-stone-dark flex flex-col h-full">
-      <Link href={`/products/${product.id}`} className="relative block overflow-hidden aspect-square bg-white">
+      <Link href={`/products/${product.id}`} className={`relative block overflow-hidden ${tallFrame ? 'aspect-[4/5]' : 'aspect-square'} bg-white`}>
         <ProductImage
           src={product.image}
           alt={product.name}
@@ -34,7 +39,9 @@ export default function ProductCard({ product, priority = false }: { product: Pr
           className="product-img object-contain p-3"
           priority={priority}
         />
-        <TagBadge label={badge ? badge.label : `-${product.discount}%`} dark={badge?.dark} />
+        {(badge || hasDiscount) && (
+          <TagBadge label={badge ? badge.label : `-${product.discount}%`} dark={badge?.dark} />
+        )}
         <WishlistButton productId={product.id} productName={product.name} />
       </Link>
       <div className="p-3.5 flex flex-col flex-1 gap-1.5 border-t border-stone-dark/60">
@@ -50,12 +57,22 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         </div>
         <div className="flex items-baseline gap-1.5 flex-wrap font-mono-price">
           <span className="text-base font-semibold text-ink">₹{product.price.toLocaleString('en-IN')}</span>
-          <span className="text-xs text-ink-soft/60 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>
-          <span className="text-xs font-bold text-[#067d3b]">{product.discount}% off</span>
+          {hasDiscount && (
+            <>
+              <span className="text-xs text-ink-soft/60 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>
+              <span className="text-xs font-bold text-[#067d3b]">{product.discount}% off</span>
+            </>
+          )}
         </div>
         <p className="text-[11px] text-ink-soft">
-          <span className="font-semibold text-jewel">You save ₹{savings.toLocaleString('en-IN')}</span>
-          {' '}· {PRICE_CHECKED_LABEL}
+          {hasDiscount ? (
+            <>
+              <span className="font-semibold text-jewel">You save ₹{savings.toLocaleString('en-IN')}</span>
+              {' '}· {PRICE_CHECKED_LABEL}
+            </>
+          ) : (
+            PRICE_CHECKED_LABEL
+          )}
         </p>
         <p className="text-[11px] text-ink-soft">
           {policy.returns} · COD available — on {policy.label}

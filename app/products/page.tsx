@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { Search, ArrowUpDown, X, Gift } from 'lucide-react';
-import { products, categories, type Product } from '@/lib/data';
+import { products, getVisibleCategories, type Product } from '@/lib/data';
 import ProductCard from '@/components/ProductCard';
 import Reveal from '@/components/Reveal';
 import { AdBanner, AdInFeed } from '@/components/AdSense';
@@ -146,7 +146,7 @@ export default function ProductsPage({ searchParams }: { searchParams: { filter?
 
       <div className="flex flex-wrap items-center gap-2 mb-4">
         <Link href={buildHref({ cats: '' })} className={`chip !text-xs ${effCats.length === 0 ? 'chip-active' : ''}`}>All Categories</Link>
-        {categories.map((cat) => {
+        {getVisibleCategories().map((cat) => {
           const active = effCats.length === 1 && effCats[0] === cat.id;
           const next = active ? '' : cat.id;
           return (

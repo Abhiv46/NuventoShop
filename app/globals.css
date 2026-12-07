@@ -137,6 +137,15 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #FFF6F2; color: 
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* Edge fade for horizontal scroll rows — signals more content without a hard
+   cut. Only where the row can actually scroll (narrow screens). */
+@media (max-width: 1023px) {
+  .fade-x-scroll {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  }
+}
+
 /* Animated underline link */
 .link-underline { position: relative; }
 .link-underline::after {

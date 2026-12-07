@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ShieldCheck, Search, Clock3, ArrowRight } from 'lucide-react';
-import { categories } from '@/lib/data';
+import { getVisibleCategories } from '@/lib/data';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -37,7 +37,7 @@ export default function Footer() {
           <div>
             <h4 className="font-medium mb-4 text-sm tracking-wide uppercase text-ivory/80">Shop by category</h4>
             <ul className="space-y-2">
-              {categories.map((cat) => (
+              {getVisibleCategories().map((cat) => (
                 <li key={cat.id}>
                   <Link href={`/category/${cat.slug}`} className="text-ivory/55 hover:text-turmeric text-sm flex items-center gap-2 transition-colors duration-200">
                     <span>{cat.emoji}</span> {cat.name}

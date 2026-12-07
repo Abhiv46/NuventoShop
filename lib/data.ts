@@ -355,6 +355,9 @@ export const getProductsByCategory = (cat: string) => products.filter(p => p.cat
 export const getCategoryBySlug     = (slug: string) => categories.find(c => c.slug === slug);
 export const getCategoryProductCount = (catId: string) => products.filter(p => p.category === catId).length;
 export const getCategoryMaxDiscount = (catId: string) => Math.max(0, ...products.filter(p => p.category === catId).map(p => p.discount));
+/* Categories that actually have products — empty categories (e.g. jewellery
+   until its products land) must never render a section, tile or nav link. */
+export const getVisibleCategories = () => categories.filter((c) => getCategoryProductCount(c.id) > 0);
 export const getMaxDiscount = () => Math.max(...products.map(p => p.discount));
 export const getUnderPriceProducts = (max: number) => products.filter(p => p.price < max);
 export const getFeaturedProducts   = () => products.filter(p => p.badge === 'bestseller' || p.badge === 'trending').slice(0, 10);

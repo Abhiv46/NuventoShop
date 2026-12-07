@@ -4,15 +4,16 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ProductImage from '@/components/ProductImage';
 import Reveal from '@/components/Reveal';
-import { getCategoryBySlug, getProductsByCategory, getCategoryProductCount, getCategoryMaxDiscount, categories, type Product } from '@/lib/data';
+import { getCategoryBySlug, getProductsByCategory, getCategoryProductCount, getCategoryMaxDiscount, getVisibleCategories, type Product } from '@/lib/data';
 import ProductCard from '@/components/ProductCard';
 import { AdBanner, AdInFeed } from '@/components/AdSense';
-import { ChevronRight, Search, ArrowUpDown } from 'lucide-react';
+import { ChevronRight, ArrowUpDown } from 'lucide-react';
 
 interface Props { params: { slug: string }; searchParams: { sort?: string } }
 
 export function generateStaticParams() {
-  return categories.map((c) => ({ slug: c.slug }));
+  /* Empty categories (e.g. jewellery until its products land) get no page. */
+  return getVisibleCategories().map((c) => ({ slug: c.slug }));
 }
 
 export const dynamicParams = false;
@@ -53,6 +54,8 @@ export default function CategoryPage({ params, searchParams }: Props) {
 
   const sort = (sortOptions.some((o) => o.value === searchParams.sort) ? searchParams.sort : 'featured') as SortKey;
   const items = sortProducts(getProductsByCategory(cat.id), sort);
+  /* A category with no products has no page — never render an empty grid. */
+  if (items.length === 0) notFound();
   const maxDiscount = getCategoryMaxDiscount(cat.id);
 
   const sortHref = (value: string) =>
@@ -92,18 +95,7 @@ export default function CategoryPage({ params, searchParams }: Props) {
 
       <AdBanner className="mb-8" />
 
-      {items.length === 0 ? (
-        <div className="text-center py-20 px-4">
-          <span className="mx-auto mb-5 flex w-16 h-16 items-center justify-center rounded-full bg-terracotta-light">
-            <Search size={28} className="text-terracotta" />
-          </span>
-          <p className="font-display text-2xl font-semibold text-ink">No products in this category yet</p>
-          <p className="text-ink-soft text-sm mt-2 max-w-sm mx-auto">We&apos;re still curating deals for {cat.name}. Browse the other categories meanwhile.</p>
-          <Link href="/products" className="btn btn-primary mt-6">Browse all products</Link>
-        </div>
-      ) : (
-        <>
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-stone-dark/60">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-stone-dark/60">
             <p className="text-sm text-ink-soft">
               Showing <span className="font-semibold text-ink">{items.length}</span> {items.length === 1 ? 'deal' : 'deals'} in {cat.name}
             </p>
@@ -132,8 +124,6 @@ export default function CategoryPage({ params, searchParams }: Props) {
               </React.Fragment>
             ))}
           </div>
-        </>
-      )}
     </div>
   );
 }
