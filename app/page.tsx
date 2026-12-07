@@ -101,7 +101,7 @@ export default function HomePage() {
                   <Sparkles size={13} className="text-turmeric" /> Deal of the day · Bestseller
                 </span>
                 <h1 className="font-display text-4xl leading-[1.05] sm:text-5xl font-semibold tracking-tight">
-                  Glow up for <span className="text-turmeric">₹{heroDeal.price.toLocaleString('en-IN')}</span>
+                  Glow up, <span className="text-turmeric">gorgeous.</span>
                 </h1>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-turmeric">{heroDeal.brand}</p>

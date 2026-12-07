@@ -3,13 +3,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ProductImage from '@/components/ProductImage';
-import Reveal from '@/components/Reveal';
-import { getCategoryBySlug, getProductsByCategory, getCategoryProductCount, getCategoryMaxDiscount, getVisibleCategories, type Product } from '@/lib/data';
-import ProductCard from '@/components/ProductCard';
-import { AdBanner, AdInFeed } from '@/components/AdSense';
-import { ChevronRight, ArrowUpDown } from 'lucide-react';
+import { getCategoryBySlug, getProductsByCategory, getCategoryProductCount, getCategoryMaxDiscount, getVisibleCategories } from '@/lib/data';
+import CategorySort from '@/components/CategorySort';
+import { AdBanner } from '@/components/AdSense';
+import { ChevronRight } from 'lucide-react';
 
-interface Props { params: { slug: string }; searchParams: { sort?: string } }
+interface Props { params: { slug: string } }
 
 export function generateStaticParams() {
   /* Empty categories (e.g. jewellery until its products land) get no page. */
@@ -27,39 +26,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'discount' | 'rating';
-
-const sortOptions: { label: string; value: SortKey }[] = [
-  { label: 'Featured', value: 'featured' },
-  { label: 'Price: low to high', value: 'price-asc' },
-  { label: 'Price: high to low', value: 'price-desc' },
-  { label: 'Biggest discount', value: 'discount' },
-  { label: 'Top rated', value: 'rating' },
-];
-
-function sortProducts(list: Product[], sort: SortKey): Product[] {
-  const arr = [...list];
-  switch (sort) {
-    case 'price-asc': return arr.sort((a, b) => a.price - b.price);
-    case 'price-desc': return arr.sort((a, b) => b.price - a.price);
-    case 'discount': return arr.sort((a, b) => b.discount - a.discount);
-    case 'rating': return arr.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
-    default: return arr;
-  }
-}
-
-export default function CategoryPage({ params, searchParams }: Props) {
+/* The page is fully static: sort lives in client state (CategorySort), so no
+   searchParams are read here. Unknown slugs 404 at routing (dynamicParams
+   is false) and empty categories 404 via notFound() below — both real 404s. */
+export default function CategoryPage({ params }: Props) {
   const cat = getCategoryBySlug(params.slug);
   if (!cat) notFound();
 
-  const sort = (sortOptions.some((o) => o.value === searchParams.sort) ? searchParams.sort : 'featured') as SortKey;
-  const items = sortProducts(getProductsByCategory(cat.id), sort);
+  const items = getProductsByCategory(cat.id);
   /* A category with no products has no page — never render an empty grid. */
   if (items.length === 0) notFound();
   const maxDiscount = getCategoryMaxDiscount(cat.id);
-
-  const sortHref = (value: string) =>
-    value === 'featured' ? `/category/${cat.slug}` : `/category/${cat.slug}?sort=${value}`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -95,35 +72,7 @@ export default function CategoryPage({ params, searchParams }: Props) {
 
       <AdBanner className="mb-8" />
 
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-stone-dark/60">
-            <p className="text-sm text-ink-soft">
-              Showing <span className="font-semibold text-ink">{items.length}</span> {items.length === 1 ? 'deal' : 'deals'} in {cat.name}
-            </p>
-            <div className="flex items-center gap-2">
-              <ArrowUpDown size={15} className="text-ink-soft" />
-              <label className="text-sm font-medium text-ink-soft">Sort by</label>
-              <div className="flex flex-wrap gap-1.5">
-                {sortOptions.map(({ label, value }) => (
-                  <Link key={value} href={sortHref(value)}
-                    className={`chip !py-1.5 !px-3 !text-xs ${sort === value ? 'chip-active' : ''}`}>
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-            {items.map((p, i) => (
-              <React.Fragment key={p.id}>
-                <Reveal delay={(i % 8) * 50}><ProductCard product={p} priority={i < 8} /></Reveal>
-                {i === 7 && (
-                  <div className="col-span-2 sm:col-span-3 lg:col-span-4 xl:col-span-5">
-                    <AdInFeed />
-                  </div>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
+      <CategorySort items={items} categoryName={cat.name} />
     </div>
   );
 }

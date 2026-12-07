@@ -51,7 +51,7 @@ export default function Header() {
           <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-xl">
             <div className="flex w-full rounded-full overflow-hidden border border-stone-dark bg-white focus-within:border-terracotta transition-colors">
               <input type="search" value={q} onChange={(e) => setQ(e.target.value)}
-                placeholder="Search beauty, fashion, jewellery..."
+                placeholder="Search beauty, fashion, home, health, bags, footwear, baby &amp; kids…"
                 className="flex-1 px-4 py-2 text-sm outline-none bg-transparent" aria-label="Search" />
               <button type="submit" className="bg-ink hover:bg-terracotta px-5 text-ivory transition-colors">
                 <Search size={18} />
@@ -112,6 +112,16 @@ export default function Header() {
               className="flex-1 px-4 py-2 text-sm outline-none bg-transparent" />
             <button type="submit" className="bg-ink px-4 text-ivory"><Search size={16} /></button>
           </form>
+          <div className="flex gap-2">
+            <Link href="/saved" onClick={() => setMobileOpen(false)}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-jewel-light text-sm font-medium hover:bg-jewel hover:text-ivory transition-colors">
+              <Heart size={15} className={savedCount > 0 ? 'text-terracotta fill-terracotta' : ''} /> Saved{savedCount > 0 ? ` (${savedCount})` : ''}
+            </Link>
+            <Link href="/products" onClick={() => setMobileOpen(false)}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-terracotta text-ivory text-sm font-medium hover:bg-terracotta-dark transition-colors">
+              <ShoppingBag size={15} /> Shop All
+            </Link>
+          </div>
           <div className="grid grid-cols-2 gap-2">
             {visibleCategories.map((cat) => (
               <Link key={cat.id} href={`/category/${cat.slug}`} onClick={() => setMobileOpen(false)}
