@@ -6,7 +6,7 @@ import Script from 'next/script';
 
 // Falls back to the live Vercel URL until a custom domain is configured.
 // Set NEXT_PUBLIC_SITE_URL in Vercel env vars once you have a custom domain.
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nuvento-shop.vercel.app';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nuventoshop.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
     default: 'NuventoShop – Best Deals for Women in India | Beauty, Fashion & More',
     template: '%s | NuventoShop',
   },
-  description: "NuventoShop – India's favourite shopping destination for women. Best deals on beauty, skincare, fashion, jewellery, home decor & more from Amazon, Myntra, Nykaa, Meesho & Flipkart.",
-  keywords: ['women shopping india','best deals for women','beauty products india','kurta online','jewellery online','myntra deals','nykaa offers','fashion india','skincare india','meesho products'],
+  description: "NuventoShop – India's favourite shopping destination for women. Best deals on beauty, skincare, fashion, jewellery, home decor & more from Amazon, Flipkart, Myntra & Nykaa.",
+  keywords: ['women shopping india','best deals for women','beauty products india','kurta online','jewellery online','myntra deals','nykaa offers','fashion india','skincare india'],
   openGraph: {
     type: 'website', locale: 'en_IN', url: SITE_URL, siteName: 'NuventoShop',
     title: 'NuventoShop – Best Deals for Women in India',

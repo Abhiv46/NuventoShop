@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { products, categories } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nuvento-shop.vercel.app';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nuventoshop.vercel.app';
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },

@@ -8,17 +8,15 @@ import ProductCard from '@/components/ProductCard';
 import TagBadge from '@/components/TagBadge';
 import TrustBar from '@/components/TrustBar';
 import LiveIndicator from '@/components/LiveIndicator';
-import DealCountdown from '@/components/DealCountdown';
-import Testimonials from '@/components/Testimonials';
 import { Flame, Percent } from 'lucide-react';
 import { AdBanner, AdInFeed } from '@/components/AdSense';
 
 export const metadata: Metadata = {
   title: 'NuventoShop – Best Deals for Women in India | Beauty, Fashion & More',
-  description: 'Shop curated deals on beauty, skincare, fashion, jewellery & home decor. Best prices from Amazon, Myntra, Nykaa, Meesho & Flipkart.',
+  description: 'Shop curated deals on beauty, skincare, fashion, jewellery & home decor. Best prices from Amazon, Myntra, Nykaa & Flipkart.',
 };
 
-const trustStrip = ['Amazon', 'Flipkart', 'Myntra', 'Nykaa', 'Meesho', 'Ajio'];
+const trustStrip = ['Amazon', 'Flipkart', 'Myntra', 'Nykaa', 'Ajio'];
 
 /* Dense marketplace grid: 2 cols on mobile, 3 on tablet, 4 on laptop, 5 on desktop */
 const denseGrid = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4';
@@ -34,13 +32,21 @@ export default function HomePage() {
   const under499 = getUnderPriceProducts(499).slice(0, 10);
   const moreDeals = products.filter((p) => !featured.some((f) => f.id === p.id)).slice(0, 10);
   const maxDiscount = getMaxDiscount();
+  const storeCount = new Set(products.map((p) => p.affiliateSource)).size;
+  /* Top brands by real max discount in the live catalogue — honest "Up to X% off" */
+  const brandRow = Array.from(
+    products.reduce((m, p) => m.set(p.brand, Math.max(m.get(p.brand) ?? 0, p.discount)), new Map<string, number>())
+  ).map(([brand, discount]) => ({ brand, discount }))
+    .filter((b) => b.discount > 0)
+    .sort((a, b) => b.discount - a.discount)
+    .slice(0, 8);
 
   return (
     <>
       <div className="rose-gradient text-ivory py-2.5 px-4 overflow-hidden">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-sm font-bold tracking-wide text-center flex-wrap">
           <Flame size={16} className="text-turmeric flex-shrink-0" />
-          FLASH SALE — Up to {maxDiscount}% OFF sitewide, today only
+          Hand-picked deals, price-checked this week
           <Flame size={16} className="text-turmeric flex-shrink-0" />
         </div>
       </div>
@@ -67,7 +73,7 @@ export default function HomePage() {
               for you.
             </h1>
             <p className="text-ink-soft text-lg sm:text-xl max-w-md leading-relaxed">
-              We dig through Amazon, Myntra, Nykaa, Meesho and Flipkart so you don't have to — and link straight to the best price.
+              We dig through Amazon, Myntra, Nykaa and Flipkart so you don't have to — and link straight to the best price.
             </p>
             <div className="flex flex-wrap gap-4 pt-1">
               <Link href="/products" className="btn-press btn-sheen inline-flex items-center gap-2 bg-terracotta text-ivory font-semibold text-base px-8 py-4 rounded-full shadow-[0_10px_30px_rgba(179,22,76,0.3)] hover:bg-terracotta-dark transition-colors">
@@ -85,16 +91,16 @@ export default function HomePage() {
 
             <div className="flex flex-wrap gap-10 pt-6 mt-2 border-t-2 border-stone-dark">
               <div>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-jewel-dark">12,400+</p>
-                <p className="text-xs sm:text-sm text-ink-soft mt-1">Happy customers</p>
+                <p className="font-display text-3xl sm:text-4xl font-bold text-jewel-dark">{products.length}</p>
+                <p className="text-xs sm:text-sm text-ink-soft mt-1">Hand-picked deals</p>
               </div>
               <div>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-jewel-dark">4.7★</p>
-                <p className="text-xs sm:text-sm text-ink-soft mt-1">Average rating</p>
+                <p className="font-display text-3xl sm:text-4xl font-bold text-jewel-dark">{storeCount}</p>
+                <p className="text-xs sm:text-sm text-ink-soft mt-1">Trusted stores</p>
               </div>
               <div>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-jewel-dark">₹499+</p>
-                <p className="text-xs sm:text-sm text-ink-soft mt-1">Free shipping</p>
+                <p className="font-display text-3xl sm:text-4xl font-bold text-jewel-dark">Up to {maxDiscount}%</p>
+                <p className="text-xs sm:text-sm text-ink-soft mt-1">Off, checked prices</p>
               </div>
             </div>
           </div>
@@ -179,6 +185,25 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Shop by brand — Nykaa-style brand row, "Up to X% off" from real live data */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <Reveal className="flex items-end justify-between mb-6">
+          <div>
+            <span className="text-terracotta text-xs font-bold tracking-wider uppercase">Top brands</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Shop by brand</h2>
+          </div>
+          <Link href="/products" className="link-underline text-ink-soft text-sm font-semibold hover:text-terracotta flex items-center gap-1">View all <ArrowRight size={15} /></Link>
+        </Reveal>
+        <div className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+          {brandRow.map(({ brand, discount }) => (
+            <Link key={brand} href={`/search?q=${encodeURIComponent(brand)}`} className="group shrink-0 snap-start w-[160px] sm:w-[180px] rounded-2xl border border-stone-dark bg-white px-5 py-5 shadow-[0_8px_24px_rgba(43,20,32,0.08)] hover:shadow-[0_16px_36px_rgba(43,20,32,0.16)] hover:-translate-y-1 transition-all duration-300">
+              <p className="font-display text-lg font-bold text-ink leading-tight line-clamp-2">{brand}</p>
+              <p className="text-xs font-bold text-terracotta mt-2">Up to {discount}% off</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section className="bg-jewel-light/50 py-10 sm:py-12 border-y border-stone">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="flex items-end justify-between mb-6">
@@ -197,16 +222,6 @@ export default function HomePage() {
       </section>
 
       <div className="max-w-7xl mx-auto px-4"><AdInFeed /></div>
-
-      <section className="rose-gradient text-ivory">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between flex-wrap gap-4">
-          <div className="flex items-center gap-2.5 text-base font-bold">
-            <Flame size={20} className="text-turmeric flex-shrink-0" />
-            Today's deal window ends in
-          </div>
-          <DealCountdown />
-        </div>
-      </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <Reveal className="flex items-end justify-between mb-6">
@@ -323,8 +338,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <Testimonials />
 
       <section className="bg-ink text-ivory py-16 px-4">
         <Reveal className="max-w-5xl mx-auto text-center">

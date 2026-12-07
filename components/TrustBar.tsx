@@ -4,7 +4,7 @@ const items = [
   { Icon: ShieldCheck, label: 'Secure checkout via trusted retailers' },
   { Icon: Truck, label: 'Free shipping over ₹499' },
   { Icon: RotateCcw, label: 'Easy returns on all partner sites' },
-  { Icon: BadgeCheck, label: '12,400+ verified customers' },
+  { Icon: BadgeCheck, label: 'Real photos, real prices' },
 ];
 
 export default function TrustBar() {

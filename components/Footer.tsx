@@ -35,7 +35,7 @@ export default function Footer() {
               <div><span className="text-lg font-display font-semibold">Nuvento<span className="text-terracotta">Shop</span></span></div>
             </div>
             <p className="text-ivory/55 text-sm leading-relaxed mb-4">
-              India's shopping destination for women. Curated deals from Amazon, Myntra, Nykaa, Meesho & more.
+              India's shopping destination for women. Curated deals from Amazon, Flipkart, Myntra & Nykaa.
             </p>
           </div>
 
@@ -79,7 +79,7 @@ export default function Footer() {
 
         <div className="border-t border-ivory/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-ivory/40">
           <p>© {year} NuventoShop</p>
-          <div className="flex gap-4 text-xs">{['Amazon','Flipkart','Myntra','Nykaa','Meesho'].map((s) => <span key={s} className="opacity-60">{s}</span>)}</div>
+          <div className="flex gap-4 text-xs">{['Amazon','Flipkart','Myntra','Nykaa'].map((s) => <span key={s} className="opacity-60">{s}</span>)}</div>
         </div>
       </div>
     </footer>
