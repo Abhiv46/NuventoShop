@@ -264,7 +264,7 @@ export default function ProductDetailPage({ params }: Props) {
 
               <div className="space-y-2 text-sm font-mono-price">
                 <div className="flex justify-between"><span className="text-ink-soft font-sans">Price</span><span className="font-semibold text-ink">₹{product.price.toLocaleString('en-IN')}</span></div>
-                {savings > 0 && (
+                {savings > 0 && product.stockStatus !== 'out' && (
                   <div className="flex justify-between"><span className="text-ink-soft font-sans">You save</span><span className="text-jewel font-semibold">₹{savings.toLocaleString('en-IN')}</span></div>
                 )}
                 {/* Stock is the 7 Dec 2026 merchant check. 'unknown' shows no
