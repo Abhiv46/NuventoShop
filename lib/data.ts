@@ -71,12 +71,13 @@ export const products: Product[] = [
   },
   {
     id:'p020', name:"Minimalist Vitamin C Serum 30ml for Glowing Skin", brand:'Minimalist',
-    price:664, originalPrice:999, discount:34, rating:4.3, reviews:108763,
+    price:664, originalPrice:699, discount:5, rating:4.3, reviews:108763,
     image:'https://images-static.nykaa.com/media/catalog/product/f/f/ff6433d8906128102409_1.jpg',
     category:'beauty', tags:['serum','vitamin c','glow','skincare','minimalist'],
     description:"Minimalist 10% Vitamin C Serum, 30ml — Nykaa's #5–#6 bestseller in serums with 1,08,763 ratings and a NYKAA Best in Beauty 2025 winner. Brightens dull skin with ethyl ascorbic acid, fragrance-free.",
     features:['10% Ethyl Ascorbic Acid','Brightens dull skin','Fragrance-free formula','Suitable for all skin types','Dermatologically tested'],
-    affiliateUrl:'https://bitli.in/U36uP0Y', affiliateSource:'nykaa', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.nykaa.com/minimalist-10percent-vitamin-c-serum-for-face-for-illuminating-skin-for-beginners/p/15022070', affiliateSource:'nykaa', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p006', name:"Nykaa Black Magic Kajal — Magic Smudgeproof Kajal, Intense Black 0.35g", brand:'Nykaa Cosmetics',
@@ -85,7 +86,8 @@ export const products: Product[] = [
     category:'beauty', tags:['kajal','eye makeup','nykaa','kohl','black magic'],
     description:"Nykaa Black Magic Kajal — Nykaa's #6 bestseller in kajal with 1,01,621 ratings. Intense black, smudgeproof magic kajal that glides on smoothly and lasts all day.",
     features:['Intense black pigmentation','Smudgeproof formula','Smooth effortless glide','Retractable twist design','0.35g'],
-    affiliateUrl:'https://bitli.in/O8hokUQ', affiliateSource:'nykaa', badge:'trending', stockStatus:'out', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.nykaa.com/nykaa-cosmetics-magic-kajal/p/23416363', affiliateSource:'nykaa', badge:'trending', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
   {
     id:'p046', name:"Himalaya Baby Lotion 400ml Gentle Care", brand:'Himalaya',
@@ -154,7 +156,8 @@ export const products: Product[] = [
     category:'beauty', tags:['blush','contour','SUGAR','palette','makeup'],
     description:"SUGAR Contour De Force Face Palette — a 3-pan palette (bronzer + highlighter + blush), Nykaa's #15 bestseller in Makeup Kits with 40,250 ratings. Highly pigmented, easily blendable, matte and shimmer finishes.",
     features:['3 pans: bronzer, highlighter & blush','Highly pigmented formula','Matte and shimmer finish','Travel-friendly compact','100% vegan formula'],
-    affiliateUrl:'https://bitli.in/bDlHLY6', affiliateSource:'nykaa', stockStatus:'out', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.nykaa.com/sugar-contour-de-force-face-palette/p/244239', affiliateSource:'nykaa', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
   {
     id:'p005', name:"Biotique Papaya Deep Cleanse Face Wash 150ml", brand:'Biotique',
@@ -168,12 +171,13 @@ export const products: Product[] = [
   },
   {
     id:'p007', name:"Libas White Chevron Embroidered Cotton Straight Suit Set with Dupatta", brand:'Libas',
-    price:1478, originalPrice:1799, discount:18, rating:4.6, reviews:138,
+    price:1478, originalPrice:1999, discount:26, rating:4.6, reviews:138,
     image:'https://assets.myntassets.com/assets/images/2026/MARCH/26/IOrjIjiq_bb0cc4fc03e64fcbb10065bf75943cb6.jpg',
     category:'fashion', tags:['kurta','ethnic wear','embroidery','festive','women'],
     description:'Libas White Chevron Embroidered Cotton Straight Suit Set with Dupatta — a crowd favourite on Myntra and the #1 budget pick in kurta-set guides. Soft cotton, chevron embroidery, festive-ready.',
     features:['White chevron embroidered design','Soft cotton fabric','Straight suit set with dupatta','Festive-ready ethnic wear','Easy machine washable'],
-    affiliateUrl:'https://myntr.it/jlWR94d', affiliateSource:'myntra', badge:'deal', stockStatus:'in', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.myntra.com/Kurta-Sets/Libas/Libas-White-Chevron-Embroidered-Cotton-Straight-Suit-Set-with-Dupatta/40931534/buy', affiliateSource:'myntra', badge:'deal', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p008', name:"BIBA Women Black & Cream Ethnic Motifs Printed Velvet Anarkali Kurta", brand:'BIBA',
@@ -182,7 +186,8 @@ export const products: Product[] = [
     category:'fashion', tags:['anarkali','ethnic','biba','festive','velvet'],
     description:"BIBA Black & Cream Ethnic Motifs Printed Velvet Anarkali Kurta — velvet is the winter-wedding fabric of the season, and BIBA is the go-to brand for ₹1,000–₹2,000 Anarkalis. Flowy festive silhouette with a matching dupatta.",
     features:['Black & cream ethnic motifs print','Soft velvet fabric','Flowy flared anarkali silhouette','Includes matching dupatta','Winter-wedding ready'],
-    affiliateUrl:'https://myntr.it/nO6XHss', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.myntra.com/kurtas/biba/biba-women-black--cream-coloured-ethnic-motifs-printed-velvet-anarkali-kurta/20081480/buy', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p014', name:"Himalayan Organics Plant-Based Biotin 10000mcg 120 Tablets", brand:'Himalayan Organics',
@@ -201,7 +206,8 @@ export const products: Product[] = [
     category:'bags', tags:['handbag','satchel','caprese','floral','women'],
     description:'Caprese Alaya Floral Satchel — a floral synthetic-leather, multi-compartment oversized structured satchel. Pretty, organised and roomy enough for daily carry.',
     features:['Floral synthetic leather finish','Multi-compartment organised interior','Oversized structured satchel','Detachable shoulder strap','1 year manufacturer warranty'],
-    affiliateUrl:'https://myntr.it/UVgapGL', affiliateSource:'myntra', stockStatus:'out', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.myntra.com/handbags/caprese/caprese-alaya-floral-synthetic-leather-multi-compartment-oversized-structured-satchel-bag/37598027/buy', affiliateSource:'myntra', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
   {
     id:'p016', name:"Bata Women's Embellished Block Heels Festive Sandals", brand:'Bata',
@@ -210,11 +216,12 @@ export const products: Product[] = [
     category:'footwear', tags:['heels','festive','bata','block heels','embellished','sandals'],
     description:"Bata Embellished Block Heels — 4.3★ from 447+ verified buyers on Myntra, in stock for the festive and wedding season. Comfortable block heel with a cushioned insole for long events.",
     features:['Comfortable 3-inch block heel','Beautiful embellished ankle strap','Cushioned padded insole','Durable anti-slip outsole','Available in UK sizes 3-8'],
-    affiliateUrl:'https://myntr.it/N0i0oyu', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.myntra.com/heels/bata/bata-embellished-block-heels/23145810/buy', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p017', name:"LIBAS Women Kurta Palazzo Set", brand:'LIBAS',
-    price:749, originalPrice:1999, discount:63, rating:4.2, reviews:23363,
+    price:869, originalPrice:2999, discount:71, rating:4.2, reviews:23363,
     image:'https://rukminim2.flixcart.com/image/800/1070/xif0q/ethnic-set/d/z/g/-resized-original-imahfksatnw3kjmg.jpeg?q=90',
     category:'fashion', tags:['kurta','palazzo','ethnic','libas','cotton','festive','white'],
     description:'LIBAS Women Cotton Blend Kurta Palazzo Set — 23,363 ratings at 4.2★ on Flipkart, the strongest social proof in our ethnic wear picks. Soft cotton blend with a matching dupatta.',
@@ -247,7 +254,8 @@ export const products: Product[] = [
     category:'beauty', tags:['nail polish','nude','faces canada','manicure'],
     description:"Faces Canada Splash Nail Enamel, single nude shade — Nykaa's #9 bestseller in nail polish with 36,25,695 ratings. High-shine, chip-resistant, quick-dry colour.",
     features:['Single nude shade','High-shine chip-resistant finish','Quick-dry formula','Smooth even application','Nykaa bestseller in nail polish'],
-    affiliateUrl:'https://bitli.in/gg1pViM', affiliateSource:'nykaa', stockStatus:'out', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.nykaa.com/faces-splash-nail-enamel/p/19718', affiliateSource:'nykaa', stockStatus:'out', stockChecked:'7 Dec 2026',
   },
   {
     id:'p023', name:"AMAR CLOTHING Women Velvet Kurta with Trousers & Dupatta", brand:'AMAR CLOTHING',
@@ -256,7 +264,8 @@ export const products: Product[] = [
     category:'fashion', tags:['kurta','velvet','ethnic','wedding','winter'],
     description:'AMAR CLOTHING Velvet Kurta with Trousers & Dupatta — velvet is the winter-wedding fabric of the season, and buyers pick this set for winter wedding functions. Embroidered thread-work, regular fit.',
     features:['Soft velvet fabric','Embroidered thread-work','Kurta with trousers & dupatta','Regular fit','Winter-wedding ready'],
-    affiliateUrl:'https://myntr.it/Pq89sXb', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.myntra.com/Kurta-Sets/AMAR%2BCLOTHING/AMAR-CLOTHING-Women-Ethnic-Motifs-Embroidered-Regular-Thread-Work-Velvet-Kurta-with-Trousers--With-Dupatta/40017837/buy', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p024', name:"Anouk Women Ethnic Motifs Embroidered Yoke Design Cotton Straight Kurta", brand:'Anouk',
@@ -265,7 +274,8 @@ export const products: Product[] = [
     category:'fashion', tags:['kurta','cotton','anouk','daily wear','ethnic'],
     description:'Anouk Ethnic Motifs Embroidered Yoke Design Cotton Straight Kurta — 1,700 verified-buyer ratings at 4.4★ on Myntra. Breathable pure cotton for office, college and home.',
     features:['Ethnic motifs embroidered yoke','100% pure cotton fabric','Breathable weave','Straight comfortable fit','Machine washable'],
-    affiliateUrl:'https://myntr.it/DZsvT5n', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.myntra.com/Kurtas/Anouk/Anouk-Women-Ethnic-Motifs-Embroidered-Yoke-Design-Cotton-Straight-Kurta/36036938/buy', affiliateSource:'myntra', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p025', name:"Tokyo Talkies Women Purple Top with Trousers", brand:'Tokyo Talkies',
@@ -274,7 +284,8 @@ export const products: Product[] = [
     category:'fashion', tags:['co-ord','western','set','trousers','casual','purple'],
     description:'Tokyo Talkies Women Purple Top with Trousers — a knit co-ord set, 705 ratings at 4.2★ on Myntra. Relaxed two-piece western look for outings and travel.',
     features:['Purple top with trousers','Knit co-ord set','Relaxed modern fit','Soft breathable fabric','Elastic waistband comfort'],
-    affiliateUrl:'https://myntr.it/Sq6J24g', affiliateSource:'myntra', badge:'new', stockStatus:'in', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.myntra.com/co-ords/tokyo%2Btalkies/tokyo-talkies-women-purple-top-with-trousers/21980778/buy', affiliateSource:'myntra', badge:'new', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p031', name:"Milton Steel Seal Airtight Kitchen Storage Containers Set of 6 (500ml)", brand:'Milton',
@@ -322,7 +333,8 @@ export const products: Product[] = [
     category:'bags', tags:['sling bag','lavie','women','daily','fashion'],
     description:'Lavie Marma Horizontal Medium Sling Bag — in stock on Myntra at 4.2–4.4★ across variants. Compact, lightweight and chic for everyday carry.',
     features:['Premium faux leather','Adjustable sling strap','2 main compartments','Lightweight daily carry','1 year brand warranty'],
-    affiliateUrl:'https://myntr.it/yZTa1zm', affiliateSource:'myntra', badge:'new', stockStatus:'in', stockChecked:'7 Dec 2026',
+    // DIRECT — EarnKaro short link dead (techtrack TARGETING_FAILED, 9 Dec 2026); no affiliate tracking until re-linked via EarnKaro.
+    affiliateUrl:'https://www.myntra.com/Handbags/Lavie/Lavie-Womens-Marma-Horizontal-Medium-Sling-Bag/14776240/buy', affiliateSource:'myntra', badge:'new', stockStatus:'in', stockChecked:'7 Dec 2026',
   },
   {
     id:'p049', name:"Niku Skin Friendly Ultra Soft 3 Feet Teddy Bear — Pink, 85cm", brand:'Niku',
