@@ -1,9 +1,9 @@
 // NuventoShop — TOP-CLASS AFFILIATE RELAUNCH (7 Dec 2026)
 // Launch catalogue: 32 products, every one with a REAL product image and a REAL working link.
 //  - 15 non-Amazon products: real EarnKaro profit links (generated 7 Dec 2026).
-//  - 17 Amazon products: TEMP plain Amazon product URLs — swap to EarnKaro links
-//    once the Amazon affiliate application is approved (one-time check: 10 Dec 2026).
-//    Each is marked with a TEMP comment below.
+//  - 17 Amazon products: EarnKaro profit links (bitli.in) — Amazon Affiliate
+//    Program APPROVED 10 Dec 2026 (application submitted 7 Dec, links generated
+//    10 Dec 17:00–17:16 GMT). No TEMP links remain in this file.
 //  - 15 Amazon products with no verified image are NOT in this file yet — see
 //    earnkarolinks/pending-products-2026-12-07.md. Dropped entirely: p029, p036, p043.
 //  - STOCK (7 Dec 2026 check, earnkarolinks/stock-check-2026-12-07.md):
@@ -46,8 +46,7 @@ export const products: Product[] = [
     category:'baby', tags:['diapers','pampers','baby care','medium','pack'],
     description:'Pampers All Round Protection diapers, Medium size, pack of 76 — with over 2,22,000 ratings on Amazon, the most-bought repeat-purchase diaper for babies. Up to 12 hours of dryness with an anti-rash aloe lotion layer.',
     features:['Up to 12 hours dryness','Anti-rash aloe lotion layer','Breathable soft material','Wetness indicator','Pack of 76, size Medium'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07DP24NSR', affiliateSource:'amazon', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/zJ3CyqI', affiliateSource:'amazon', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p002', name:"Mamaearth Ubtan Face Wash with Turmeric & Saffron 100ml", brand:'Mamaearth',
@@ -56,8 +55,7 @@ export const products: Product[] = [
     category:'beauty', tags:['facewash','turmeric','natural','glow','mamaearth'],
     description:"Mamaearth Ubtan Face Wash with turmeric & saffron — Amazon's Choice with 3,000+ bought in the past month and over 55,000 ratings. A natural ubtan face wash for a bright, glowing complexion.",
     features:['Turmeric & Saffron formula','No parabens, SLS-free','Brightens and evens skin tone','Suitable for all skin types','Dermatologically tested'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07FPV716J', affiliateSource:'amazon', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/fVbqGEA', affiliateSource:'amazon', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p042', name:"American Tourister Casual Backpack 32L", brand:'American Tourister',
@@ -66,8 +64,7 @@ export const products: Product[] = [
     category:'bags', tags:['backpack','travel','american tourister','college','laptop'],
     description:"American Tourister 32L casual backpack — Amazon's Best Seller in Casual Daypacks with 34,200+ ratings and 700+ bought in the past month. Padded laptop sleeve, rain cover and water-repellent fabric for college, office and travel.",
     features:['32L spacious capacity','Padded 15.6-inch laptop sleeve','Water-repellent fabric','Rain cover included','Ergonomic shoulder straps'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07CJCGM1M', affiliateSource:'amazon', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/5iIkDmX', affiliateSource:'amazon', badge:'bestseller', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p020', name:"Minimalist Vitamin C Serum 30ml for Glowing Skin", brand:'Minimalist',
@@ -96,8 +93,7 @@ export const products: Product[] = [
     category:'baby', tags:['baby lotion','himalaya','gentle','baby care','moisturiser'],
     description:"Himalaya Baby Lotion 400ml — Amazon's #1 in Baby Lotions with 74,417 ratings. Almond oil and olive oil keep baby skin soft and nourished; a winter peak-season baby-care pick.",
     features:['Almond oil & olive oil','Paediatrician tested','Mild, tear-free formula','Keeps baby skin soft 24h','No parabens or mineral oil'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0G1MWWPTF', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/zXjldzO', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p048', name:"Philips Avent Natural Feeding Bottle 260ml (Single)", brand:'Philips Avent',
@@ -106,8 +102,7 @@ export const products: Product[] = [
     category:'baby', tags:['feeding bottle','avent','baby','BPA free','philips'],
     description:"Philips Avent Natural Feeding Bottle 260ml, single — Amazon's #1 Best Seller in Feeding Bottles with 35,407 ratings. Anti-colic valve and a soft natural-feel teat, 100% BPA-free.",
     features:['Anti-colic valve design','Soft natural-feel teat','100% BPA-free','Easy to hold & clean','260ml capacity'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07Z7MQ2MD', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/l2TgOx6', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p044', name:"Asian Firefly-10 Women's Running Shoes Sneakers", brand:'Asian',
@@ -116,8 +111,7 @@ export const products: Product[] = [
     category:'footwear', tags:['sneakers','running','asian','sports','shoes','firefly'],
     description:"Asian Firefly-10 running shoes for women — Amazon's #1 Best Seller in Women's Sneakers with 100+ bought in the past month. Lightweight mesh with a memory-foam insole for walks and workouts.",
     features:['Breathable mesh upper','Memory-foam cushioned insole','Lightweight flexible sole','Anti-slip outsole grip','Available in UK sizes 3-8'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0B5QWJ3KS', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/exQ6r1d', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p012', name:"Story@Home Floral Bed Sheet Set King Size — 3-Piece", brand:'Story@Home',
@@ -126,8 +120,7 @@ export const products: Product[] = [
     category:'home', tags:['bedsheet','home decor','cotton','floral','king size'],
     description:"Story@Home floral bed sheet set, King size, 3-piece — Amazon's Best Seller in Sheet & Pillowcase Sets with 1,000+ bought in the past month. Soft cotton, colourfast floral print, with 2 pillow covers.",
     features:['100% pure cotton fabric','King size 3-piece set','1 flat sheet + 2 pillow covers','Colourfast floral print','Easy machine washable'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0DJQS2JQ3', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/32g86O5', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p001', name:"Lakme Absolute Skin Natural Mousse SPF 8 Foundation", brand:'Lakme',
@@ -136,8 +129,7 @@ export const products: Product[] = [
     category:'beauty', tags:['foundation','makeup','lakme','skin','mousse'],
     description:"Lakmé Absolute Skin Natural Mousse Foundation, SPF 8 — Amazon's #3 in Foundation with 800+ bought in the past month and ~19,000 ratings. Lightweight mousse with a natural, skin-like finish for Indian skin tones.",
     features:['SPF 8 sun protection','Lightweight mousse formula','Natural skin-like finish','Full coverage finish'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B00791F1I4', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/ntuEoXU', affiliateSource:'amazon', badge:'trending', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p003', name:"WOW Apple Cider Vinegar Shampoo Sulfate Free 300ml", brand:'WOW Skin Science',
@@ -146,8 +138,7 @@ export const products: Product[] = [
     category:'beauty', tags:['shampoo','hair care','apple cider vinegar','wow','natural'],
     description:"WOW Apple Cider Vinegar Shampoo, 300ml — over 1,22,000 ratings on Amazon and a regular in India's top-10 shampoo round-ups. Sulfate-free ACV formula that cleanses the scalp deeply.",
     features:['Apple Cider Vinegar formula','Sulfate & paraben free','Reduces hair fall','pH balanced formula','Safe for color-treated hair'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B01M9EB7ZK', affiliateSource:'amazon', badge:'deal', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/ra1DB0i', affiliateSource:'amazon', badge:'deal', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p004', name:"SUGAR Cosmetics Contour De Force Face Palette — 3-Pan (Bronzer, Highlighter & Blush)", brand:'SUGAR Cosmetics',
@@ -166,8 +157,7 @@ export const products: Product[] = [
     category:'beauty', tags:['facewash','tan removal','biotique','papaya','natural'],
     description:'Biotique Papaya Deep Cleanse Face Wash, 150ml — over 33,000 ratings on Amazon. Pure papaya enzymes for tan removal and natural skin brightening, gentle enough for daily use.',
     features:['Pure papaya enzyme extract','Removes sun tan naturally','Ideal for oily & combination skin','No harmful chemicals','Gentle daily use'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B00CQ3WXFO', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/HwPc96q', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p007', name:"Libas White Chevron Embroidered Cotton Straight Suit Set with Dupatta", brand:'Libas',
@@ -196,8 +186,7 @@ export const products: Product[] = [
     category:'wellness', tags:['biotin','hair growth','supplements','vitamins','wellness'],
     description:"Himalayan Organics Plant-Based Biotin 10000mcg, 120 tablets — Amazon's Choice with 1,759 ratings and 50+ bought in the past week. High-potency biotin for hair growth, glowing skin and stronger nails.",
     features:['High potency 10000mcg Biotin','100% plant-based vegan formula','120 tablets','No fillers or artificial binders','FSSAI certified & approved'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07WVB1P8F', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/t7A54gY', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p015', name:"Caprese Alaya Floral Satchel", brand:'Caprese',
@@ -244,8 +233,7 @@ export const products: Product[] = [
     category:'beauty', tags:['sunscreen','SPF 50','matte','lotus','sun protection'],
     description:"Lotus Herbals Safe Sun UV Screen Matte Gel SPF 50, 50g tube — 29,400+ ratings on Amazon and a Flipkart Bestseller with 81,738 ratings. Oil-free matte gel, no white cast, sits perfectly under makeup.",
     features:['SPF 50 PA+++ protection','Matte gel, no white cast','Oil-free & non-greasy','Water resistant formula','Safe for sensitive skin'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B00K851OIE', affiliateSource:'amazon', badge:'deal', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/cZPj3b8', affiliateSource:'amazon', badge:'deal', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p022', name:"Faces Canada Splash Nail Enamel — Nude Shade (Single)", brand:'Faces Canada',
@@ -294,8 +282,7 @@ export const products: Product[] = [
     category:'home', tags:['storage','containers','kitchen','airtight','milton'],
     description:'Milton Steel Seal Airtight Kitchen Storage Containers, set of 6 × 500ml — 100+ bought in the past month on Amazon. Airtight and stackable for dal, rice, atta and snacks.',
     features:['Airtight leak-proof lids','Stackable space-saving design','Set of 6, 500ml each','Keeps staples fresh','Easy to clean'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0D982SKLS', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/A8cJ1Bg', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p035', name:"Kalsigate Glass Grocery Container 1000ml — Pack of 4", brand:'Kalsigate',
@@ -313,8 +300,7 @@ export const products: Product[] = [
     category:'wellness', tags:['green tea','tulsi','organic','detox','wellness'],
     description:'Organic India Tulsi Green Tea, 25 tea bags — 4.4★ from 5,875 ratings on Amazon. Certified organic Tulsi for calm energy and gentle detox, smooth and non-bitter.',
     features:['Certified organic Tulsi leaves','25 tea bags per pack','Gentle detox & digestion support','Smooth, non-bitter taste','No added flavours'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0779RRDV3', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/d8a0moa', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p039', name:"OZiva Plant Protein Powder for Women 500g — Chocolate", brand:'OZiva',
@@ -323,8 +309,7 @@ export const products: Product[] = [
     category:'wellness', tags:['protein','plant-based','women','oziva','fitness'],
     description:"OZiva Plant Protein Powder for Women, 500g Chocolate — OZiva is a leading plant-protein brand, and protein is the #1 January fitness category. 25g plant protein per serve, no added sugar.",
     features:['25g plant protein per serve','Pea + flaxseed + vitamins','No added sugar','Supports hair, skin & strength','FSSAI certified'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0D547ZM4L', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/A9g3dkI', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p041', name:"Lavie Women's Marma Sling Bag", brand:'Lavie',
@@ -343,8 +328,7 @@ export const products: Product[] = [
     category:'baby', tags:['soft toy','teddy','kids','gift','plush','niku'],
     description:'Niku Skin Friendly Ultra Soft 3 Feet Teddy Bear, Pink 85cm — 1,000+ bought in the past month on Amazon with 2,876 ratings. Super-soft plush, the perfect December gift.',
     features:['3 feet tall, super soft plush','Skin-friendly fabric','Safe, child-friendly stitching','Washable & durable','Perfect birthday gift'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B0C8FXF89K', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/412oPA0', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
   {
     id:'p050', name:"EIO 100% Cotton Baby Rompers Sleepsuits Pack of 3 — Long Sleeve", brand:'EIO',
@@ -353,8 +337,7 @@ export const products: Product[] = [
     category:'baby', tags:['baby clothes','cotton','rompers','sleepsuit','eio'],
     description:"EIO 100% Cotton Baby Rompers Sleepsuits, pack of 3, long sleeve — Amazon's Best Seller in Baby Boys' Sleepsuits with 10,482 ratings. Winter-appropriate full sleeves, front snap buttons, 100% cotton.",
     features:['100% soft cotton','Pack of 3 rompers','Long sleeves for winter','Easy snap-button closure','Gentle on baby skin'],
-    // TEMP: swap to EarnKaro link on Amazon approval (10 Dec check)
-    affiliateUrl:'https://www.amazon.in/dp/B07MB9NH9T', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
+    affiliateUrl:'https://bitli.in/uVljwfF', affiliateSource:'amazon', stockStatus:'unknown', stockChecked:'7 Dec 2026',
   },
 ];
 
